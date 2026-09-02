@@ -1,5 +1,7 @@
 # Mobile App Note
 
+
+
 ## Day 1: 24/08/2026
 
 ### Section 1: Getting Start
