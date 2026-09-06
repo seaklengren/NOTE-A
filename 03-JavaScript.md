@@ -408,3 +408,57 @@ console.log(`The ending punctuation mark is a "${endPunctuation}"`);
 
 console.log("Workshop complete! You now know how to use includes() and slice().");
 ```
+
+### Working with String Format Methods
+#### How can you change the casing for a string?
+In some cases, we want to change the case of the text, for example we want to change all letter from lowercase to uppercase or form uppercase to lowercase. JavaScript has 2 built in methods `toUpperCase()` and `toLowerCase()` to achieve these tasks. However, it is important to note that these two built=in method does not modify an exiting varaible but we need to create new variable to store them.
+
+```js
+let greeting = "Hello World!";
+let greetingUpperCase = greeting.toUpperCase(); // output: HELLO WORLD!
+let greetingLowerCase = greeting.toLowerCase(); // output: hello world!
+```
+
+#### How can you Tirm whitespace from the string?
+- In many cases, we want to remove the white space of the word or text so that it easy for use to make a comparision or display.
+- `trim()`, `trimStart`() and `trimEnd()`. These 3 mehtods allows us to trim the text.
+
+```js
+let greeting = " hi ",
+let greetingTrim = greeting.trim(); //removed whrite space from the beginning and the end.
+let greetingTrimStart = greeting.trimStart();
+let greetingTrimEnd = greeting.trimEnd();
+```
+#### Build a string formater
+```js
+const userInput = "   Hello World!   ";
+console.log("Original input:");
+console.log(userInput);
+
+const cleanedInput = userInput.trim();
+console.log("Result of trimming whitespace from both ends:");
+console.log(cleanedInput);
+
+const trimmedStart = userInput.trimStart();
+console.log("After using the trimStart() method, leading spaces removed:");
+console.log(trimmedStart);
+
+const trimmedEnd = userInput.trimEnd();
+console.log("After using the trimEnd() method, trailing spaces removed:");
+console.log(trimmedEnd);
+
+const upperCaseInput = cleanedInput.toUpperCase();
+console.log("Result of using the toUpperCase() method:");
+console.log(upperCaseInput);
+
+const lowerCaseInput = cleanedInput.toLowerCase();
+console.log("Result of using the toLowerCase() method:");
+console.log(lowerCaseInput);
+
+const lowercaseWord = "camelcase";
+const camelCasedVersion = lowercaseWord.slice(0, 5) + lowercaseWord[5].toUpperCase();
+console.log("Camel cased version:");
+console.log(camelCasedVersion);
+```
+
+#### Working with String modification method
