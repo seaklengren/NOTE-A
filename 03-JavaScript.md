@@ -238,3 +238,144 @@ console.log(statement); // She said, "Hello!"
 let quote = 'It\'s a beautiful day!';
 console.log(quote); // It's a beautiful day!
 ```
+
+#### What Are Template Literals, and What is String Interpolation?
+- Template literals is the powerful way of working with the string because it allow to insert the variable directly inside the template literal without using double or single quatation mark.
+- See example below
+
+```js
+let greeting = "Hello";
+let name = "leng";
+console.log(`${greeting} ${name}. you look nice!`)
+```
+Above code is call tamplate literals what it does is wrape the variable and stirng to gether uisng backtick(``) without using single or double quoation mark and + operator. Also we do not need to use \n or escape charactor if we want to insert a new line simply just enter the new line in the code.
+
+#### How can you find the position of a substring in a String?
+
+```js
+let sentence = "I love coding";
+
+// Find the first position of love
+let lovePosition = sentence.indexOf("love"); // output: 3. It is index 3 or in the third position.
+
+// Find the first position of Math
+let mathPosition = sentence.indexOf("math"); // output: -1. -1 means that it cannot find the position of math. it does not exist.
+
+// Find the first posion of Coding
+let codingPosition = sentence.indexOf("Coding"); // output: -1. indexOf method is casse sentive so that it cannot find.
+
+// Find the first location fo coding start from the fifth location.
+let secondCondingPostion = sentence.indexOf("coding", 5); //output: 6
+```
+Note: 
+ - `indexOf` is a method that is used with string ot find the frist location of the substring. It takes 2 arguement text and starting location where the second argument is optional.
+ - In above exammple, I love coding is the string where love and coding is the sub string.
+
+ #### What is promt() method, and how does it work?
+ - promt() is a method to get user input. It is similare to input() in python and scanf in C.
+ - promt() takes two arguments. First argument is the value that user input and the second argument is the default value, and it is optional.
+ - if the user cancell the promt, the promt() will return null value.
+
+#### Build a Teacher Chatbot
+```js
+// Program: Build a Teacher Chatbot
+
+console.log("Hi there!");
+
+const botName = "teacherBot";
+
+const greeting = `My name is ${botName}.`;
+console.log(greeting);
+
+const subject = "JavaScript";
+const topic = "strings";
+
+const sentence = `Today, you will learn about ${topic} in ${subject}.`;
+console.log(sentence);
+
+const strLengthIntro = `Here is an example of using the length property on the word ${subject}.`;
+console.log(strLengthIntro);
+
+console.log(subject.length); // length is the property:
+
+console.log(`Here is an example of using the length property on the word ${topic}.`);
+console.log(topic.length);
+
+console.log(`Here is an example of accessing the first letter in the word ${subject}.`);
+
+console.log(subject[0]);
+
+console.log(`Here is an example of accessing the second letter in the word ${subject}.`);
+console.log(subject[1]);
+
+console.log(`Here is an example of accessing the last letter in the word ${subject}.`);
+
+const lastCharacter = subject[subject.length - 1];
+console.log(lastCharacter);
+
+const learningIsFunSentence = "Learning is fun.";
+
+console.log("Here are examples of finding the positions of substrings in the sentence.");
+
+console.log(learningIsFunSentence.indexOf("Learning"));
+
+console.log(learningIsFunSentence.indexOf("fun"));
+console.log(learningIsFunSentence.indexOf("learning"));
+
+console.log("I hope you enjoyed learning today.");
+```
+### Working with Strings Character Methods
+#### What is ASCII, and How does it work with `charCodeAt()` and `fromCharCode()`?
+- There are two things to cosider firstly is ASCCI or Amercian Stardard Code Inter change and another one is Unicode (UTF-16)
+- ASCII: American Strandard Code interchagne. It is univeral code that machine know.
+- JavaScript use Unicode(UTF-16) internally, ASCII value match the first 128 Unicode characters, which is why ASCII base example work with JavaScript
+- They need to use ASCII or UTF-16 because programing langauge is numeric value they need some sort of method to deal with text or string. In turn, ASCII or UTF exist, it is a table where mappy the letter the number so that they can manapulate the text. 
+- `CharCodeAt()` : they know the number value so that use this method to know the letter. 
+- `fromCharCode()`: they know the letter so that they use this mothod to know the numberic value.
+```js
+let letter = "A";
+console.log(letter.charCodeAt()); // output: 65
+
+let symbol = "!";
+console.log(symbol.charCodeAt()); // output: 33
+
+let char = String.fromCharCode(65); // output: "A"
+let char = String.fromCharCode(97); // "a"
+```
+### Working with string seach and slice methods
+
+#### How can you test if a string contain substring?
+ - In some event we need to text if the specific substring include in the string before doing any action
+ - In that case, we use include() method to check that
+ - include method return true or false and it takes two arguements, but the second one is optional.
+ - This method is case sensitive.
+
+ ```js
+ let text = "I like reading the books";
+ checkReadingExist = text.include("reading") // output: True
+ checkBooksExist = text.include("books",7); // check if the `books` is exist. Check from index 7. output: True
+ checkLikeExist = text.include("Like"); // output: False, casesenstive.
+ ```
+
+ #### How can you extract substring from the string?
+- Sometime you need to extract a subtring from the string. the common methodis `slice()`
+- `slice(startIndex, endIndex:)` has two paramenters.
+```js
+let text = "Hello, world!";
+
+let hello = text.slice(0, 5); // output: hello (start from index 0 to index 5 but not incldue index 5)
+let world = text.slice(7); // ouput: world! (start from index 7 till the end of the string)
+let rld! = text.slice(-4); // output: rld! (extract the last four character of the string.)
+```
+```js
+let secondText = "Learning JavaScript is fun!"
+let sliceText = secondText.slice(9, -5)
+
+/*
+- first start from index 9: JavaScript is fun!
+- Working with negative index: remove the last 5 letters
+- output: --> JavaScript is
+
+*/
+```
+#### Build a String Inspector
