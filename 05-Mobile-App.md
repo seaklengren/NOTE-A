@@ -559,4 +559,4 @@ export default App;
 - What can you inside the useEffect hook's callback function? To subscribe to event and perform side effect.
 
 #### 49. Understanding the useRef
-
+- Use Ref means use reference mostly refer to component.

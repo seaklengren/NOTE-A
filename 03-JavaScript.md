@@ -461,4 +461,451 @@ console.log("Camel cased version:");
 console.log(camelCasedVersion);
 ```
 
-#### Working with String modification method
+### Working with String modification method
+#### How can we replace part of our string with another?
+- Some time you want to replace a speficic word or part of the word in the sentence or string. In turn, to achieve that you can use `replace()`.
+- As string in JavaScript is mutbale so that whenever you use `replace()`, you did not modified the existing string but you need to stroe the value within the new string.
+- `repace()` method replace the first occurence of the word in the sentence or in the string. 
+- Also it is case-sensitive.
+
+```js
+let loveMath = "I love math , and I do a lot of exercise at home.";
+let likeMath = loveMath.replace("love", "like"); // output: I like math, and I do a lot of exercise at home"
+let WeLikeMath = likeMath.replace("i", "We"); // output: case-sensitive so that i is not found
+let YouLikeMathc = likeMath.replace("I", "You") // output: You love math, and I do a lot of excercise at home.
+```
+#### How can we repeat a string x number of time
+- `repeat(count)`: this method allow us to repeat a string a number of time.
+- count is a paramter and it should be positive integer.
+- if count = 0 than it returns an emtry string.
+- if count < 0 that it returns an error (rangeError)
+- if count is floating point number then it will round down
+- count must be a finit number. If it is inifit number it will return an error same as count < 0 which is rangError.
+- In JavaScript infinity is a speical value that represent an infinite quantity. It used to denote numbers that are larger that any finite number.
+- use `replaceAll()` if you need to replace all occurrence of the word in the sentence.
+
+```js
+let name = "leng"
+let updateName1 = name.repeat(4); // output: lenglenglengleng
+let updateName2 = name.repeat(-2); // output: RangeError
+let upateName3 = name.repeat(0) // output: ""
+let updateName4 = name.repeat(2.7) // output: lengleng
+```
+#### Build a String Transformer
+```js
+const originalString = "I love cats.";
+console.log("Original string:");
+console.log(originalString);
+
+const replacedString = originalString.replace("cats", "dogs");
+console.log("After using the replace() method:");
+console.log(replacedString);
+
+const exampleSentence = "I love cats and cats are so much fun!";
+console.log("Original sentence:");
+console.log(exampleSentence);
+
+const dogsOnlySentence = exampleSentence.replaceAll("cats", "dogs");
+console.log("Replacing all occurrences of cats with dogs:");
+console.log(dogsOnlySentence);
+
+const learningSentence = "I love learning!";
+console.log("Original learning sentence:");
+console.log(learningSentence);
+
+const repeatedLove = "love ".repeat(3).trimEnd();
+console.log(repeatedLove);
+
+const newSentence = `I ${repeatedLove} learning.`;
+console.log(newSentence);
+```
+#### JavaScript Strings Review
+I will do a self reflection on this part without looking at what they got!
+- string is primitive data type in Js and it is immutabe.
+
+#### JavaScript Stirng Quiz
+I am not sure about the below question.
+Which of the following is the correct syntax for escaping quotes?. "She said, \"Hello!\""
+--- 
+## Booleans and Numbers
+### Working with Numbers and Arithmetic Operators
+#### What Is the Number Type in JavaScript, and What are the different Types of Numbers Available?
+- Unlike other programming language that separate whole number as an integer and decimal number as float or double, in JavaScript all those types are consider as `Numberic Data Type`
+
+```js
+const wholeNumber = 10;
+const decimalNumber = 1.3;
+const negativeNuber = -5;
+const notANumber = 'name`/2;
+
+console.log(typeof wholeNumber); // number
+console.log(typeof decimalNumber); // number
+console.log(typeof negativeNuber); // number
+console.log(typeof notANumber); // output: NaN-->Stand for not a number, type is Number
+//NaN: is also a number
+```
+- Apart from standard decimal system (base 10), JavaScript is also support number in different bases
+    - Binary: base-2 system that use only digits 1 and 0
+    - Octal: base-8 system that use only digits 0-7
+    - Hexadecimal: base-16 that use digit from 0-9
+    - letter: a-f, as display in css hex colors.
+
+#### What are the different Arithmetic Operators in JavaScript?
+#### What happend if you try to do calculation with number and strings?
+type coercion: ne data type is converted into another.
+
+```js
+const add = 30 + '5'; // output: 305, type: string
+const minus = 30 - '5'; // output: 25, type: number
+const division = '10'/'2'; // output: 5, type: number
+const addString = 'hello' + 1; // output: NaN, type: number
+const minusString = 'hello' - 1; // output: Nan: type: numer
+const multiplyString = 'hello' * 1; // output: NaN: type: number
+const divsionString = 'hello'/3; // output: NaN: type: number
+const boolTrueString = true + 1; // outptu: 2 . type: number
+const boolFasleString = false + 1; // output: 1 , type: number
+const boolAddString = 'hello' + true; // output: helloture, type: string
+const addNull = null + 5; // output: 5, type: number
+const addUndifined = undefined + 5; // output: Nan Number
+```
+JavaScript anto conversion and do the operation at the run time 
+
+#### Debug Type Coercion Errors in a Buggy App
+
+```js
+const firstResult = 5 + 10;
+console.log(`5 + 10 = ${firstResult}`);
+
+const secondResult = 8 - 5;
+console.log(`8 - 5 = ${secondResult}`);
+
+const thirdResult = 1 + 5;
+console.log(`1 + 5 = ${thirdResult}`);
+
+const fourthResult = 0 + 8;
+console.log(`0 + 8 = ${fourthResult}`);
+
+const fifthResult = 10 * 2;
+console.log(`10 * 2 = ${fifthResult}`);
+
+const sixthResult = 0 + 22;
+console.log(`0 + 22 = ${sixthResult}`);
+```
+### Working with Operator Behavoir
+#### How Does operator precence work
+- Same as math operator precenece refer the order of the operation in JavaScrip
+
+```js
+let mathOperation = 2 + 3; // output: 5
+let mathOperation2 = 2 + 3 * 5; // output: 17
+let mathOpeation3 = 2 - 4/2; // ouput: 0;
+```
+#### How does the increasement and decrement operator work?
+
+```js
+let x = 10;
+let y = 5;
+console.log(++x); // 10
+console.log(--y); // 4
+```
+
+```js
+let x = 3;
+let y = ++x;
+console.log(y); // 4 was increment before assignment
+```
+
+#### What are compound assignment operator in JavaScript and how does it work?
+
+x += y; ==> x = x + y
+
+- %= 
+- **= 
+- &=
+- |= 
+
+#### Debug Increment and Degrement Operator Errors in a Buggy App
+```j
+let counter = 10;
+console.log(`Counter is currently ${counter}`);
+
+let updatedCounter = ++counter;
+console.log(`Counter is now ${updatedCounter}`);
+
+let score = 8;
+console.log(`Score is currently ${score}`);
+
+let finalScore = score++;
+console.log(`Score is still ${finalScore}`);
+
+let coins = 3;
+console.log(`Coins is currently ${coins}`);
+
+let updatedCoins = --coins;
+console.log(`Coins is now ${updatedCoins}`);
+
+let health = 7;
+console.log(`Health is currently ${health}`);
+
+let newHealth = health--;
+console.log(`Health is still ${newHealth}`);
+```
+### Working with comparison and Boolean Operators
+#### What are boolean and how do they work with equality and inequality
+```js
+let goodMovie = true;
+console.log(godMovie); // true
+
+if (goodMovide) {
+    console.log("This is a a good movie");
+} else {
+    console.log("This is not a good movie"):
+} // this is a good movide
+
+console.log(5 == "5"); //true
+console.log(5==="5"); // false, this call strict equality operator. That's no type conversion at the run time.
+console.log(5 != "5"); // fasle, this false becuase before the comarision "5" has been convet to number
+console.log(!== "5"); // true
+```
+**Best Practise** It is considered best practise to use strict inequality and equality operator whenever possible. as they do not perform coercion (type coversion) 
+
+-  What happend when we use == ? ans: it perform type coercion, converting values to the same type before conparing them. 
+#### What are comparsion operator and how do they work?
+```js
+let a = 6;
+let b = 5;
+let c = 5
+console.log(a > b); // true
+console.log(b > a); // false
+console.log(a >= c); //true
+console.log(a <= c); // false
+```
+### Build a Logic Checker App
+```js
+// A truthy value is a value that evalueate to true in a booean context, ex Non-emty string, Non-zero number and boolean true
+
+// Falsy values are values that evaludate to false in the boolean context. "" (empty sting), 0, false, null, undefine, Nan
+
+/*
+if (condtion) {
+    console.log("Statment");
+}
+*/
+
+const hasDeveloperJob = true;
+
+if (hasDeveloperJob) {
+  console.log("Timmy is employed as a developer.");
+}
+
+const isTimmyAGamer = false;
+
+if (isTimmyAGamer) {
+  console.log("Timmy loves to play World of Warcraft.");
+}
+
+const timmyAge = 15;
+
+if (timmyAge < 16) {
+  console.log("Timmy is old enough to drive.");
+} else {
+  console.log("Timmy is not old enough to drive.");
+}
+```
+### Working with Unary and Bitwise Operators
+#### Whare are Unary Operator and how does it work?
+- Act on a single operand to perform operations like type conversion, value manapulaiton or check certian condition.
+```js
+const str = '43';
+const strToNum = +=str; 
+console.log(strToNum) // 43
+console.log(typeof str); // string
+console.log(typeof, strToNum) // number
+
+const strToNegativeNum = -str;  // -43
+
+// the above call unary plus and unary & unaray negation
+
+// ! is anoter unary operator. It is an opposit of boolean
+let isOnline = true;
+console.log(!isOnline); //false
+
+let isOffline = false;
+console.log(!isOffline); // true
+
+- bitwisre ~ ( call tilde), it inverts the binary representation of number. Computer store a binary format
+
+const num = 5; // the biary for 5 is 00000101
+console.log(~num); // -6
+// In this example, 5 became -6 because by applying the ~ operator to 5 ==> -(5+1) 
+
+const result = void (2+2);
+console.log(result); // undefined
+
+// void is commoly used in hyperlink to prevent negivation
+<a href="javascript:void(0);">Click Me</a>
+```
+#### What Are Bitwise Operators, and How Do They Work?
+```js
+let a = 5; //Binary :101
+let b = 3; // Binary: 011
+console.log(a&b); // // 1 (Binary: 001)
+console.log(a | b); // 7 Binary: 111
+```
+??? I am not comfortable with this section and will revisit again.
+
+### Working with Conditional Logic and Math Methods
+#### What are conditional statment, and how do if, else if and else statment work?
+
+Truththy value:
+- non-empty strings, for example, hello
+- any number other than 0 and -0, for example, 4, -5, and others
+- narrays
+- objects
+- the boolean true
+
+ falsy values:
+-  boolean false
+- 0 (zero)
+- "" (empty string)
+- null
+- undefined
+- NaN (Not a Number)
+
+```js
+const score = 87;
+
+if (score >= 90) {
+ console.log('You got an A'); 
+} else if (score >= 80) {
+ console.log('You got a B'); // You got a B
+} else if (score >= 70) {
+ console.log('You got a C');
+} else {
+ console.log('You failed! You need to study more!');
+}
+```
+
+**The Ternary Operator**
+The ternary operator is a compact way to write if statment. It has 3 parts: a condition, a result if the condition is true, 
+syntax: condion? expressionIfTrue: expresionIfFalse;
+
+```js
+const temperature = 30;
+const weather = temperature > 25 ? 'sunny': 'cool';
+console.log(`It's a ${weather} day!`);
+```
+
+#### What are binary logical operators, and how do they work?
+- Study Logical AND, Logical OR and null;
+
+See example below:
+
+```js
+const result = true && 'hello' // output: hello, both operands true and hello are true so that it will log to the console as hello; why hello is true because it is a non-emty string or truthy value.
+
+const result = 0 && 3; // 0 is the falsy value, so that the operance is false and the output is 0
+
+const result = false && 0; // as false is a falsy value so that fasle is logged to the console.
+```
+
+```js
+if (2 < 3 && 4 < 5) {
+  console.log("The block is runed.");
+} else {
+  console.log("The block is not runned")
+};
+```
+
+```js 
+const result = 'This is truthy` || false;
+consolo.log(result);
+
+
+const = null ?? 'default'; // default
+
+```
+
+```js
+
+const userSetting = {
+  them: null;
+  volumn: 0;
+  notification: false
+};
+
+let them = userSetting.them ?? 'light'; // output: light
+```
+nullish coalescing (??) operator do: it returns the second value only if the first is null or undefined.
+
+#### What is the math object in JavaScript, and What are some common methods?
+- Math.random(): method generate a random floing point number  between 0 and 1 inclusive.
+```js
+const randNumber = Math.random();
+const smallest. = Math.min(1, 3, 4, 5);
+const largest = Math.max(2,3,4);
+
+console.log(Math.ceil(4.3)); // 5 round the integer to the nearest whole number.
+console.log(Math.floor(4.3)); //4
+colsole.log(Math.round(4.3)) // that is a hybride approach.
+```
+??? there are more section. I will return.
+
+- Formulas used to generate random number between two number.
+Math.random() * (maximum - minimum) + minimum;
+Math.floor(Math.random() * (maximum - minimum) + minimum);
+### Build a Mathbot
+```js
+const botName = "MathBot";
+const greeting = `Hi there! My name is ${botName} and I am here to teach you about the Math object!`;
+
+console.log(greeting);
+
+console.log("The Math.random() method returns a pseudo random number greater than or equal to 0 and less than 1.");
+
+const randomNum = Math.random();
+console.log(randomNum);
+
+console.log("Now, generate a random number between two values.");
+
+const min = 1;
+const max = 100;
+
+const randomNum2 = Math.random() * (max - min) + min;
+console.log(randomNum2);
+
+console.log("The Math.floor() method rounds the value down to the nearest whole integer.");
+
+const numRoundedDown = Math.floor(6.7);
+console.log(numRoundedDown);
+
+console.log("Now, generate a random integer between two values.");
+
+const randomInt = Math.floor(Math.random() * (max - min) + min);
+console.log(randomInt);
+
+console.log("The Math.ceil() method rounds the value up to the nearest whole integer.");
+
+const numRoundedUp = Math.ceil(3.2);
+console.log(numRoundedUp);
+
+console.log(
+  "The Math.round() method rounds the value to the nearest whole integer."
+);
+
+const numRounded = Math.round(2.7);
+console.log(numRounded);
+const numRounded2 = Math.round(11.2);
+console.log(numRounded2);
+
+console.log("The Math.max() and Math.min() methods are used to get the maximum and minimum number from a range.");
+
+const maxNum = Math.max(3, 125, 55, 24);
+console.log(maxNum);
+const minNum = Math.min(6, 90, 14, 90, 2);
+console.log(minNum);
+
+console.log("It was fun learning about the different Math methods with you!");
+```
+
+#### Build a fortune teller
