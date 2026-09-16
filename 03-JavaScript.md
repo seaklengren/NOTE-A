@@ -909,3 +909,97 @@ console.log("It was fun learning about the different Math methods with you!");
 ```
 
 #### Build a fortune teller
+??? I need to return and do this test again
+```js
+let fortune1 = "Your cat will look very cuddly today.";
+let fortune2 = "The weather will be nice tomorrow.";
+let fortune3 = "Be cautious of your new neighbors.";
+let fortune4 = "You will find a new hobby soon.";
+let fortune5 = "It would be wise to avoid the color red today."; 
+
+let randomNumber = Math.floor(Math.random() * 5) + 1;
+let selectedFortune = randomNumber;
+if (randomNumber === 1) {
+  selectedFortune = fortune1;
+} else if (randomNumber === 2) {
+  selectedFortune = fortune2;
+} else if (randomNumber === 3) {
+  selectedFortune = fortune3;
+} else if (randomNumber === 4) {
+  selectedFortune = fortune4;
+} else if (randomNumber === 5) {
+  selectedFortune = fortune5;
+} 
+
+console.log(selectedFortune);
+```
+### Working with number and common number method
+#### How Does does isNaN work?
+In javascript NaN is stand for Not a Number. It is consider as Numberic data type.
+
+```js
+let result = 0/0;
+console.log(result); // NaN
+console.log(NaN === NaN) // NaN; it looks the same but it is undefined behavouir so that we cannot make the comparison.
+// ---> To solve this challenge in Javasript we use isNaN(); however sometime, it can produce an unexpetec outcome.
+
+console.log(isNaN(NaN)); // true
+console.log(isNaN(undefined)); // true
+console.log(isNaN({})); // true
+
+console.log(isNaN(true)); // false
+console.log(isNaN(null)); // false
+console.log(isNaN(20)); // false
+
+console.log(isNaN("20")); //false: "20" is converted to 20
+console.log(isNaN("20.2")); // false: "20.2" is converted to 20.2
+
+console.log(isNaN("")); // false: emty string is conveted to 0
+console.log(" "); //false: string with emty space is converted to 0\
+
+console.log(isNaN("test")); // true: test is not a number
+
+let a = 0;
+let b = 0;
+let result = a / b;
+
+if (Number.isNaN(result)) {
+  result = "Error: Division resulted in NaN";
+}
+
+console.log(result); // "Error: Division resulted in NaN"
+```
+#### How do the parseFloat() and parselnt() Methods work?
+- parseFloat() and parseInt() are the method that is used to covert the number to the string.
+```js
+console.log(parseFloat("  3.14"));  // 3.14
+console.log(parseInt("  42"));      // 42
+
+console.log(parseFloat("+3.14"));  // 3.14
+console.log(parseInt("-42"));      // -42
+
+console.log(parseInt("10.99")) // 10
+console.log(parseFloat(" -42abc")); // -42
+parseFloat("3.14.15") // 3.14
+```
+#### What is the toFixed() method, and how does it work?
+- `toFix()` is a built in JavaScript function. 
+```js
+let num = 3.14159;
+consoloe.log(num.toFix(2)); // output: "3.13", it return string rather than number because this method is used to disply rather an for calculation.
+console.log(num.toFix()); // output: "3"
+// toFix() is round the number same as round()
+```
+
+### JavaScript Math Review
+??? --> I will return on this section and base on my memory, I will write everything from the scractch.
+
+other Note: == only compare value while === compare both value and type
+
+### Understanding Comparision and Conditions
+#### How Do Comparisions Work with Null and Undefined Data Type?
+- I study `null` and `undefined` data type.
+- These two values are different. It represent the missing of value
+- `undefined` means a variable has been declared with no value.
+- when comparing `null` and `undefined` using == and === will output differntly
+-  
