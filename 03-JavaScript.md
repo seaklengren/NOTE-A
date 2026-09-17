@@ -1002,4 +1002,194 @@ other Note: == only compare value while === compare both value and type
 - These two values are different. It represent the missing of value
 - `undefined` means a variable has been declared with no value.
 - when comparing `null` and `undefined` using == and === will output differntly
--  
+
+```js
+console.log(null == undefined); // ture, the output is true because it check only the value not the type
+console.log(null === undefined); // false, while null and undefined represent unknow value but the javascript does not know its type
+
+// These comparison return fasle because null and undefined are eualy each other themself when using `==` but to compare with other, it was tricky and can give an expected output, so that it is recommend to use stick compariong (===) while comparing null or undefined with other.
+console.log(null == 0); //false
+console.log(null == " "); // false
+console.log(undefined == 0); //false
+console.log(undefined == "") //false
+
+console.log(null > 0); //false
+console.log(null == 0); //false
+console.log(null >= 0); // true
+
+console.log(undefined > ); //false
+console.log(undefined < 0); //false
+console.log(undefined == 0); //false
+```
+
+#### What are Swith Statments and How Do they differ from if/else chains?
+
+```js
+let dayOfweek = 3;
+
+switch (dayOfWeek) {
+  case 1:
+    console.log("It's Monday! Time to start the week strong.");
+    break;
+  case 2:
+    console.log("It's Tuesday! Keep the momentum going.");
+    break;
+  case 3:
+    console.log("It's Wednesday! We're half way.");\
+    break;
+  case 4:
+    console.log("It's Thurday! Almost the weekend.");
+    break;
+  case 5:
+    console.log("It's Friday! The weekend is near.");
+    break;
+  case 6:
+    console.log("It's Saturday! Enjoy your weekend.");
+    break;
+  case 7:
+    console.log("It's Sunnday! Rest and Recharge.")
+  default:
+    console.log("It is invalid day. Please Enter1")
+}
+```
+As seen the above example, the different between `switch` and `if/else` is:
+  - `switch`: we have only one variable, and we check multiple cases with only that variable to see with chase it true.
+  - `if/else`: is more complex cases, where multiple variables...
+  - For `break` as seen in the above code is to end the statment if any case is match and exit the comprision
+  - Without `break` the code will run forever like indifinit loop. It called "fall-through"
+  - switch is use `===` for comparion as it is type conversion during the exection
+  -  The default case is an optional case and only executes if none of the other cases match.
+#### JavaScript Comparison and Condion Review
+???
+
+#### JavaScript Comparison and Condition Quiz
+
+```js
+const a = 2;
+if (1 == "1") {
+  let b = 3;
+  console.log(a + b);
+}
+console.log(b); // the project error because b is not defined outside the if stamtent. We cannot print that
+```
+---
+## Functions
+###  Working with Function
+- Function: a reusebale block of code.
+```js
+// Syntax:
+function greeting() {
+  console.log("Hello Leng");
+}
+greeting() // output: Hello Leng
+// 
+```
+- The above code create a function name greeting.
+- When we want to use that function, we can call it. 
+- To call the function, we can it names followed by parenteses greeting().
+- Paramenter and Arguments: 
+  - Parameter: is a variable or place holder when we create a function.
+  - Arguments: is the actual value we pased to the place holder when we call the function.
+
+Below is the update code.
+```js
+function greeting(name) {
+  console.log(`Hello, ${name}`);
+}
+greeting("Leng"); //output: Hello, Leng
+
+// In this case, name is a place holder. It happends when we created a function.
+// "Leng" is an actual value of name, and it happends when we call the function.
+```
+- Return value: after function is execute, it always return the value. but we we do not use the word return by defual it return undefined. return and console.log are different while return is return the value, console.log is not return the value but it display someting to the console.
+
+```js
+function codingAtnight() {
+  console.log("I code at night.");
+}
+
+let nightActivity = codingAtnight();
+console.log(nightActivitiy); // undefined
+
+// Another exampel: create a sum function
+
+function sum() {
+  return a + b;
+
+  // calling sum()
+sum(2,3); // 5
+}
+```
+**Anonymous Functions**
+Anonymous Functions is a function without the name.
+
+```js
+const sum = function (num1, num2) {
+  return num1 + num2;
+}
+
+console.log(sum(1,2)); //3
+```
+```js
+function nightCodting() {
+  console.log("I code at night.");
+}
+
+let doCod = nightCodting();
+
+nightCodting(); // I code at night
+console.log(doCod); // undefined
+```
+This above code is a code exampel because when use call the function it work but we cannot store it in the variable as it does not return the value.
+
+- Default Parameters:
+
+```js
+function greating(name = "Leng") {
+  console.log(name);
+}
+
+greeting(); // Leng
+greeting("coding"); // coding
+```
+#### What are Arrow Functins and How Do They Work?
+
+```js
+// normal function
+function greeting() {
+  console.log("Hello, " + name + "!")
+}
+
+// arrow function case 1:
+// This case is similare with anymous function. However, anymous function has funcion keyword, instead arrow function does not has the function keyword
+const greeting = (name) => {
+  console.log("Hello, " + name + "!");
+};
+
+// arrow function case 2
+// for case 2 this when we only have parameters.
+const greeting name => {
+  console.log("Hello, " + name + "!");
+}
+
+// arrow function case 3
+// for case 3 we we do have the parameter
+const greeting () => {
+  console.log("Hello");
+};
+
+// arrow functin case 4
+// when the code is a single line we do not need to use braket.
+const greeting = name => console.log(hi);
+
+// error syntax
+function greetings name console.log("Hello, " + name + "!");
+```
+#### What is Scope in Programming, and How Does Global and, Local, and Block Scope Work?
+ - Scope: in programing this means that the visability and access the varibale differnt part of the code.
+ - Scope: There are there scope:
+      - Gloable Variable: variable decare outside the funsion and if statment. Can access it anywhere. 
+      - Local Variable: variable declare inside the function and only that function that can access it.
+      - Block Variable: variable declare inside the if statment and only that block that access it.
+
+#### Build a Calculator
