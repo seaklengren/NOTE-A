@@ -1193,3 +1193,148 @@ function greetings name console.log("Hello, " + name + "!");
       - Block Variable: variable declare inside the if statment and only that block that access it.
 
 #### Build a Calculator
+```js
+function calculateSum(num1, num2) {
+  return num1 + num2;
+}
+
+console.log(calculateSum(2, 5));
+console.log(calculateSum(10, 10));
+console.log(calculateSum(5, 5));
+
+function calculateDifference(num1, num2) {
+  return num1 - num2;
+}
+
+console.log(calculateDifference(22, 5));
+console.log(calculateDifference(12, 1));
+console.log(calculateDifference(17, 9));
+
+function calculateProduct(num1, num2) {
+  return num1 * num2;
+}
+
+console.log(calculateProduct(13, 5));
+
+function calculateQuotient(num1, num2) {
+  return num2 === 0 ? "Error: Division by zero" : num1 / num2;
+}
+
+console.log(calculateQuotient(7, 11));
+console.log(calculateQuotient(3, 0));
+
+function calculateSquare(num) {
+  return num ** 2;
+}
+
+console.log(calculateSquare(2));
+console.log(calculateSquare(9));
+
+function calculateSquareRoot(num) {
+  return Math.sqrt(num);
+}
+```
+#### Build a Boolean Check Function
+// Boolean primitive are true and false.
+function booWho(num) {
+  if (num === true || num === false) {
+    return true;
+  } else {
+    return false;
+  }
+}
+
+```js
+// string Review
+const sentence = "  JavaScript makes web pages interactive!  ";
+
+// Find the length of the sentence
+const numSentence = sentence.length;
+console.log(`A number of sentence is ${numSentence}`);
+
+// Remove the extra space at the begining and at the end of the sentence
+const trimSentence = sentence.trim();
+console.log(`Trim sentence: ${trimSentence}`);
+
+// Convert the sentence to the uppercase
+const upperCaseSentence = sentence.toUpperCase();
+console.log(`Uppercase Sentence: ${upperCaseSentence}`);
+
+// convert the sentence to the lowercase.
+const lowerCaseSentence = sentence.toLowerCase();
+console.log(`Lower Case: ${lowerCaseSentence}`);
+
+// check if the word web is exist in the sentence.
+const checkWebExist = sentence.search("web"); // return the index of web, otherwise -1 means not foud. 
+console.log(checkWebExist);
+
+// check wether the sentece after removing the space at the begining, begin with "JavaScript"
+const trimStartSentence = sentence.trimStart().slice(0,10);
+console.log(trimStartSentence === "JavaScript");
+
+// check wether sentence end with "!"
+const trimEndSentence = sentence.trimEnd();
+console.log(trimEndSentence[trimEndSentence.length-1] === "!"); // Note sentence[-1] is not work in js.
+```
+#### Build an Email Masker
+// masking is a term to hide or replace the sensitive information with the charactor or asterisks.
+
+```js
+function maskEmail(email) {
+    const atIndex = email.indexOf("@");
+    const username = email.slice(0, atIndex);
+    const domain = email.slice(atIndex);
+
+    const maskedUsername =
+        username[0] +
+        "*".repeat(username.length - 2) +
+        username[username.length - 1];
+
+    return maskedUsername + domain;
+}
+
+let email = "apple.pie@example.com";
+console.log(maskEmail(email));
+```
+#### Build a Loan qualifier checker
+```js
+const minIncomeForDuplex = 60000;
+const minCreditScoreForDuplex = 700;
+
+const minIncomeForCondo = 45000;
+const minCreditScoreForCondo = 680;
+
+const minIncomeForCar = 30000;
+const minCreditScoreForCar = 650;
+
+function getLoanMessage(annualIncome, creditScore) {
+  if(creditScore >= minCreditScoreForDuplex && annualIncome >= minIncomeForDuplex) {
+    return "You qualify for a duplex, condo, and car loan.";
+  } else if (annualIncome >= minIncomeForCondo && creditScore >= minCreditScoreForCondo) {
+    return "You qualify for a condo and car loan.";
+  } else if (annualIncome >= minIncomeForCar && creditScore >= minCreditScoreForCar) {
+    return "You qualify for a car loan.";
+  } else {
+    return "You don't qualify for any loans.";
+  }
+}
+
+let duplexLoanMsg = getLoanMessage(85000, 850);
+let condoLoanMsg = getLoanMessage(65000, 690);
+let carLoanMsg = getLoanMessage(45000, 660);
+let noLoanMsg = getLoanMessage(25000, 550);
+
+console.log(duplexLoanMsg);
+console.log(condoLoanMsg);
+console.log(carLoanMsg);
+console.log(noLoanMsg);
+```
+#### Build a Celsius to Fahrenheit Converter
+```js
+// formulas: fahrenheit = celsius * (9/5) + 32
+function convertCtoF(num) {
+    let x = num * (9/5) + 32;
+    return x;
+}
+```
+#### Building a card couting assisstance
