@@ -1,7 +1,19 @@
-function converCtoF(num) {
-    let x = num * (9/5) + 32;
-    return x;
-}
+let count = 0;
+function cardCounter(card) {
+  if (card >=2 && card <= 6) {
+    count++;
+    } else if (card === 10 || card === "J" || card === "Q" || card === "K" || card === "A") {
+        count--;
+    }
+    let playerDecision;
+    if (count > 0) {
+        playerDecision = "Bet";
+    } else {
+        playerDecision = "Hold";
+    }
+    return `${count} ${Hold}`;
+   }
 
-let test = converCtoF(-10);
-console.log(test);
+console.log("J");
+
+console.log(cardCounter("J"));

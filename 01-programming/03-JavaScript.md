@@ -1338,3 +1338,36 @@ function convertCtoF(num) {
 }
 ```
 #### Building a card couting assisstance
+```js
+// method 1:
+let count = 0;
+
+function cardCounter(card) {
+  if (card >= 2 && card <= 6) {
+    count++;
+  } else if (card === 10 || card === "J" || card === "Q" || card === "K" || card === "A") {
+    count--;
+  }
+  // 7, 8, 9 leave count unchanged
+
+  const decision = count > 0 ? "Bet" : "Hold"; // ??? conditional ternary 
+  return count + " " + decision;
+}
+
+// method 2:
+let count = 0;
+function cardCounter(card) {
+  if (card >=2 && card <= 6) {
+    count++;
+    } else if (card === 10 || card === "J" || card === "Q" || card === "K" || card === "A") {
+        count--;
+    }
+    let playerDecision;
+    if (count > 0) {
+        playerDecision = "Bet";
+    } else {
+        playerDecision = "Hold";
+    }
+    return `${count} ${playerDecision}`;
+   }
+   ```
