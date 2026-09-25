@@ -1,19 +1,10 @@
-let count = 0;
-function cardCounter(card) {
-  if (card >=2 && card <= 6) {
-    count++;
-    } else if (card === 10 || card === "J" || card === "Q" || card === "K" || card === "A") {
-        count--;
+function truncateString(text, number) {
+    if (text.length > number) {
+        return text.substring(0, number) + "...";
+    } else if (text.length <= number) {
+        return text;
     }
-    let playerDecision;
-    if (count > 0) {
-        playerDecision = "Bet";
-    } else {
-        playerDecision = "Hold";
-    }
-    return `${count} ${Hold}`;
-   }
+}
 
-console.log("J");
-
-console.log(cardCounter("J"));
+let stringTest = truncateString("A-tisket a-tasket A green and yellow basket", "A-tisket a-tasket A green and yellow basket".length);
+console.log(stringTest);

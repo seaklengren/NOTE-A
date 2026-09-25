@@ -1371,3 +1371,30 @@ function cardCounter(card) {
     return `${count} ${playerDecision}`;
    }
    ```
+#### Build Leap Year
+
+```js
+function isLeapYear(year) {
+  if (year % 4 === 0 && year % 100 !== 0) {
+    return `${year} is a leap year.`;
+  } else if (year % 400 === 0) {
+    return `${year} is a leap year.`;
+  } else {
+    return `${year} is not a leap year.`;
+  }
+}
+
+let year = 2024;
+let result = isLeapYear(year);
+console.log(result);
+```
+#### Implement the truncate String Algorithm
+```js
+function truncateString(text, number) {
+    if (text.length > number) {
+        return text.substring(0, number) + "...";
+    } else if (text.length <= number) {
+        return text;
+    }
+}
+```
