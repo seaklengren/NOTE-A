@@ -1,10 +1,2 @@
-function truncateString(text, number) {
-    if (text.length > number) {
-        return text.substring(0, number) + "...";
-    } else if (text.length <= number) {
-        return text;
-    }
-}
-
-let stringTest = truncateString("A-tisket a-tasket A green and yellow basket", "A-tisket a-tasket A green and yellow basket".length);
-console.log(stringTest);
+const sum = (num1, num2) => num1 + num2;
+console.log(sum(0, 0) + num2);

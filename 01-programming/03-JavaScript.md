@@ -1398,3 +1398,67 @@ function truncateString(text, number) {
     }
 }
 ```
+#### Buid a confirm ending tool
+```js
+function confirmEnding(fullText, endingLetter) {
+    if (fullText.slice(-endingLetter.length) === endingLetter) {
+        return true;
+    } else return false;
+}
+
+let test1 = console.log(confirmEnding("Bastian", "n"));
+let test2 = console.log(confirmEnding("Congratulation", "on"));
+let test3 = console.log(confirmEnding("Connor", "n"));
+```
+#### JavaScript Function Review
+
+// Function: is a reusable block of code.
+// Define a function: we use keyword `function` follow by function name, a list of parameters, a block of code for the function to perform the tasks
+// Arguements: are the values that we would like to pass to the function.
+// Call a Function: is the process of executing a function in a program by specify the function name followed by parentheses, optionally including arguments inside the parentheses.
+// By default the return value of the function is undefined.
+// The return keyword is used to speficy the value to be returned from the function and ends the function execution.
+// Default parameters: allow functions to have predefined values that will be used if an arguments is not provided when the function is called. This make function more flexible and prevent errors incase where certain argument might be deleted.
+```js
+const calculateTotal = (amount, taxRate = 0.05) => {
+  return amount + (amount * taxRate);
+};
+
+console.log(calculateTotal(100)); // Output: 105
+```
+Anonymous functions: are function without a name that can be assigned to variable. By assinged to variables,you can reuse them anywhere the variable accessible.
+```js
+const muliplyNumber = function(firstNumber, secondNumber) {
+  return firstNumber * secondNumber;
+}
+console.log(muliplyNumbers(4, 5));
+```
+**Arrow Function**: are more concise way to functions in JavaScript.
+```js
+const calculatedArea = (length, width) => {
+  const area = lenth * width;
+  return `The area of the rectangle is ${area} square units`;
+}
+```
+- When assigning arrow function, we do not need the function keyword
+- if we use only one parameter, we can ommit the parentheses.
+```js
+const cube => x {
+  return x * x * x
+}
+console.log(cube(3));
+```
+if the function body consist of a single expression, we can delete the curly braces and the return keyword
+```js
+const square = number => number * number;
+cosole.log(square(5));
+```
+Scope in Programming
+- Global scope: This is the outermost scope in JavaScript. Variables declared in the global scope are accessible from anywhere in the code and are called global variables.
+- Local scope: This refers to variables declared within a function. These variables are only accessible within the function where they are declared and are called local variables.
+- Block scope: A block is a set of statements enclosed in curly braces {} such as in if statements, or loops.
+- Block scoping with let and const provides even finer control over variable accessibility, helping to prevent errors and make your code more predictable.
+
+#### JavaScript Functions Quiz
+## Array
+#### Working with Array
