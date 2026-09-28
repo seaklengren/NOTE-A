@@ -1461,4 +1461,139 @@ Scope in Programming
 
 #### JavaScript Functions Quiz
 ## Array
-#### Working with Array
+### Working with Array
+#### What are the Key Characteristics of JavaScript Arrays?
+- Array is a collection of data such string, number or array its self.
+- Array has a lenth propery to check the item in the array
+- Common method to use with array are push(), pop(), shift(), unshift(), splice()
+- example let fruite = ["apple", "banna"];
+
+#### How to access and update the element in the array?
+-push(): add the element to the end.
+```js
+const fruits = ["apple", "banana", "cherry"];
+console.log(fruits[0]) // apple
+console.log(fruits[1]) // banana
+console.log(fruits[2]) // cherry
+console.log(fruits[3]) // undefined
+
+// update the item in the list
+fruits[0] = "orage"; 
+console.log(fruites[0]) // orages
+
+// If we the updated value greately larger than the current value. That can an error.
+```
+#### How to add and remove elements from the begining and end of an array
+- There are 4 methods to add or remove elements from them
+    - push()
+    - pop()
+    - shift()
+    - unshift()
+```js
+const fruits = ["apple", "orange"];
+const newLength = fruits.push("banana");
+console.log(fruits); // ["apple", "orage", "banana"];
+// why is it possible to add a new element to this fruit array when declaring fruits as const?
+//--> This is possible because declaring an array with the const keyword careate a reference with the array.
+// While arra itself is immutable and can be modified. You cannot reassign a new value to the fruite const.
+
+// This is not possible
+const fruits = ["apple", "banana"];
+fruits = ["This", "will", "not", "work"];
+console.log(fruits); // Uncaught TypeError: Assignment to constant variable. 
+```
+- pop(): is the method that remove the last element from an array and return that elements. It also modify an existing array.
+```js
+let fruits = ["apple", "banana", "oranage"];
+let lastFruit = fruits.pop();
+console.log(fruits); // ["apple", "banana"];
+console.log(lastFruits); // "orage
+```
+- unshfit(): add one or more element to an array and return it new length: It work similarity to push(), but modifies the start of the array in stead of the end.
+
+```js
+let num = [2, 3];
+let newLength = num.unshfit(1);
+console.log(num); // [1 ,2, 3]
+console.log(newLength); // 3
+```
+shift(): remove the first element from an array and return element. It is similare to pop(), but it works at the begining of the array instead of the end.
+
+```js
+let color = ["red", "green", "blue"];
+let first color.shift();
+console.log(color); // ["green", "blue"]
+console.log(firstColor); "red";
+```
+Exampl in the quiz
+```js
+Example 1
+let arr = [1, 2, 3];
+arr.push(4);
+arr.unshift(0);
+console.log(arr);
+
+Example 2
+let arr = ["a", "b", "c", "d"];
+let first = arr.shift();
+let last = arr.pop();
+console.log(first, last, arr); // a d ['b' 'c']
+
+// Example 3
+let arr = ["a", "b", "c"]
+arr.unshift("x", "y");
+arr.pop();
+console.log(arr); // [ 'x', 'y', 'a', 'b' ]
+```
+#### What is the different between one-dimensional array and two dimensional array?
+- one dimensioanl array: a list, a signle line row. To access the item we need one index
+- two dimensioanl arra: chese board,...array of an array. The access the elemtns needs two indices
+#### What is Array Destructuring, and How does it work?
+allow programer to extract values from arrays and assign them to variable in a more concise and readable way.
+```js
+// Array Destructing
+let fruits = ['apple', "banana", "orage"];
+let [frist, secode, thrid] = fruits;
+
+console.log(first); // "apple"
+console.log(second); // "banana"
+consoel.log(thrid); // "organge"
+
+// Below is another way to assigning the variable using indexing
+onst fruits = ["apple", "banana", "orange"];
+
+const first = fruits[0];
+const second = fruits[1];
+const third = fruits[2];
+
+console.log(first); // "apple"
+console.log(second); // "banana"
+console.log(third); // "orange"
+```
+```js
+// Arra destrucing allows programer to skip element if we are not interested
+let colors = ["red", "green", "blue", "yellow"];
+let [firstColor, , thirdColor] = colors;
+
+console.log(firstColor); // "red"
+console.log(thirdColor); // "blue"
+```
+```js
+// Anoter powerful feather is the ability to use default value.
+let numbers = [1, 2];
+let [a, b, c = 3] = numbers;
+
+console.log(a); // 1
+console.log(b); // 2
+console.log(c); // 3
+```
+
+```js
+// Another important feather is allow the programer to use `...` mean the remaing element
+let fruits = ["apple", "banana", "orange", "mango", "kiwi"];
+let [first, second, ...rest] = fruits;
+
+console.log(first);  // "apple"
+console.log(second); // "banana"
+console.log(rest);   // ["orange", "mango", "kiwi"]
+```
