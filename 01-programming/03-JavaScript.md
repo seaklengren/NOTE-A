@@ -1597,3 +1597,26 @@ console.log(first);  // "apple"
 console.log(second); // "banana"
 console.log(rest);   // ["orange", "mango", "kiwi"]
 ```
+#### How can you use string and array methods to reverse a string.
+To reverser string we need to split that string. After using spit(), than the string become an arrary. use revers then join
+- spit()
+- reverse()
+- join()
+
+```js
+//Step1: Spit String to array using split()
+let str = "hello";
+let charArray = str.split("");
+console.log(charArray); // ["h", "e", "l", "l", "o"]
+
+// Stept2: Reverse items in the array using reverser()
+let charArray = ["h", "e", "l", "l", "o"]
+charArray.reverse();
+console.log(charArray); // ["o", "l", "l", "e", "h"]
+
+// Step3: Covert reverse array to string uisng join()
+let reverseArray = ["o", "l", "l", "e", "h"];
+let reversedString = reversedArray.join("");
+console.log(reversedString); // "olleh";
+```
+#### Building a shopping list
