@@ -1620,3 +1620,99 @@ let reversedString = reversedArray.join("");
 console.log(reversedString); // "olleh";
 ```
 #### Building a shopping list
+```js
+console.log("Grocery shopping list");
+
+const shoppingList = [];
+
+console.log("It will be nice to have some fruit to eat.");
+
+shoppingList.push("Apples");
+
+function getShoppingListMsg(arr) {
+  return `Current Shopping List: ${arr}`;
+}
+
+console.log(getShoppingListMsg(shoppingList));
+
+shoppingList.push("Grapes");
+console.log(getShoppingListMsg(shoppingList));
+
+console.log("It looks like we need to get some cooking oil.");
+
+shoppingList.unshift("Vegetable Oil");
+console.log(getShoppingListMsg(shoppingList));
+
+shoppingList.push("Popcorn", "Beef Jerky", "Potato Chips");
+console.log(getShoppingListMsg(shoppingList));
+
+console.log("This looks like too much junk food.");
+
+shoppingList.pop();
+console.log(getShoppingListMsg(shoppingList));
+
+console.log("It might be nice to get a dessert.");
+
+shoppingList.unshift("Chocolate Cake");
+console.log(getShoppingListMsg(shoppingList));
+
+console.log("On second thought, maybe we should be more health conscious.");
+
+shoppingList.shift();
+shoppingList[0] = "Canola Oil";
+
+console.log(getShoppingListMsg(shoppingList));
+```
+#### Build a Lunch Picker Program
+```js
+let lunches = [];
+
+function addLunchToEnd(arr, str) {
+  arr.push(str);
+  console.log(`${str} added to the end of the lunch menu.`);
+  return arr;
+}
+
+function addLunchToStart(arr, str) {
+  arr.unshift(str);
+  console.log(`${str} added to the start of the lunch menu.`);
+  return arr;
+}
+
+addLunchToStart(["Burger", "Sushi"], "Pizza");
+
+function removeLastLunch(arr) {
+    if (arr.length === 0) {
+        return console.log("No lunches to remove.");
+    }
+    let remove = arr.pop();
+    console.log(`${remove} removed from the end of the lunch menu.`);
+    return arr;
+}
+function removeFirstLunch(arr) {
+  if (arr.length === 0) {
+    console.log("No lunches to remove.")
+  }
+  const remove = arr.shift();
+  console.log(`${remove} removed from the start of the lunch menu.`);
+  return arr;
+}
+
+function getRandomLunch(userRandom) {
+  if (userRandom.length === 0) {
+    console.log("No lunches available.");
+  }
+  const itemLocation = Math.floor(Math.random() * (userRandom.length))
+  const lunchItem = userRandom[itemLocation];
+  console.log(`Randomly selected lunch: ${lunchItem}`);
+}
+
+function showLunchMenu(menu) {
+  if (menu.length === 0) {
+    console.log("The menu is empty.");
+  } else {
+    const showMenu = menu.join(", ");
+    console.log(`Menu items: ${showMenu}`);
+  }
+}
+```

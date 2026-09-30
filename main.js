@@ -1,20 +1,24 @@
-//push()
-// let students = ["john", "sara", "justin"];
-// let newLength = students.push("simon");
-// console.log(students); //???
-// console.log(`This is how to use pop(): ${students}`);
-// console.log(`Find the len of the student after using pop() ${newLength}`);
-//================================================
-// shift()
-// let students = ["john", "sara", "justine"];
-// let studentUpdated = students.shift();
-// console.log(students);
-// console.log(studentUpdated);
-//======================================
-// let students = ["john", "sara", "justine"];
-// let studentDeleted = students.pop()
-// let studentDeletedLength = students.length;
-// console.log(studentDeletedLength);
-// console.log(students);
-// console.log(studentDeleted);
+let lunches = [];
 
+function addLunchToEnd(arr, str) {
+  arr.push(str);
+  console.log(`${str} added to the end of the lunch menu.`);
+  return arr;
+}
+
+function addLunchToStart(arr, str) {
+  arr.unshift(str);
+  console.log(`${str} added to the start of the lunch menu.`);
+  return arr;
+}
+
+function showLunchMenue(menu) {
+    if(menu.length === 0) {
+        console.log("The menu is empty.");
+    }
+    let showMenue = menu.push();
+    console.log(`Menue items: ${showMenue}`);
+}
+
+let test = showLunchMenue["Greens", "Corns", "Beans"];
+console.log(test);
