@@ -1769,3 +1769,89 @@ function golfScore(num1, num2) {
   
 }
 ```
+### Working with common Array Methods
+#### How Do you get the index of an element in the array using the `indexOf` method?
+`indexOf` method is a used to find the frist index of the first the element in the Array.
+`synatax: array(element, StartFromIndex)` // StartFromIndex is optional.
+
+```js
+// 
+let fruits = ["apple", "banana", "orange", "banana"];
+
+// 1. Find the index of the banana
+fruits.indexOf("banana"); // output: 1
+
+// 2. Find the index of the banana start from index 2
+fruits.indexOf("banana", 2); // output: 3
+
+// 3. Find the index of grape
+fruits.indexOf("grape"); // output: -1
+
+// Note: when we cannot find the item in the array it will return -1
+
+```
+
+#### How do you add and remove the items of the middle of the array?
+
+- slice() method is allow us to add and remove items of an array regarles of it indexes.
+
+**Remove Element from the Array**
+```js
+let fruits = ["apple", "banana", "orange", "mango", "kiwi"];
+let remove = fruits.splice(2, 2);
+
+console.log(fruits); // ["apple", "banana", "kiwi"]
+console.log(remove); // ["orange", "mango"]
+// In this example, we start from index 2 and we remove 2 elements from the array
+// slice(): is mutable and when we use this method it will modify the existing array.
+```
+**Add Element to the Array**
+
+```js
+let color = ["red", "gree", "blue"];
+color.slice(1, 0, "yellow", "purple");
+console.log(color); //output: ["red", "yellow", "purple", "green"]
+/*
+This means that we start from index 1, remove 0 elements and add yellow and purple
+*/
+
+// Array insertion and Deletion
+let numbers = [1, 2, 3, 4, 5];
+numbers.splice(1, 2, 6, 7, 8);
+console.log(number); // output: [1, 2, 6, 7, 8, 4,5]
+// We start from index 1 and then we remove 2 elements(2,3) and insert 6,7,8
+```
+// Avoiding Mutation with a Copy
+if we need to keep original unchange we should keep a copy before using slice()
+
+```js
+let original = [1, 2, 3, 4, 5];
+let copy = [...original]; // --> ... call spread operator, create a shallow copy
+copy.slice(2,1,6); // start from index 2, remove 1 element and index 6
+
+console.log(original); // [1, 2, 3, 4, 5]
+console.log(copy); // [1, 2, 6, 4, 5]
+```
+Removing a know elements
+- for removing a single item in the arrary, If we know the index of the elements in the array, we can use slice() to achieve this task
+
+```js
+let fruits = ["apple", "banana", "orange", "mango"];
+
+let indexToRemove = fruits.indexOf("orange");
+if (indexToRemove !== -1 ) {
+  fruits.splice(indexToRemove, 1);
+}
+
+console.log(fruits); // output: ["apple", "banana", "mango"]
+```
+Clearing an Array
+You can also use splice() to clear an array by removing all elements
+```js
+let array = [1, 2, 3, 4, 5];
+array.splice(0);
+
+console.log(array); // []
+```
+Performance Consideration
+for a large array, splice() is not efficent. If possible try to use push(), pop(), shifit and unshfit(). Overall, splice() is a versatitle method.
