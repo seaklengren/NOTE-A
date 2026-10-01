@@ -1,24 +1,48 @@
-let lunches = [];
+const names = ["Hole-in-one!", "Eagle", "Birdie", "Par", "Bogey", "Double Bogey", "Go Home!"];
 
-function addLunchToEnd(arr, str) {
-  arr.push(str);
-  console.log(`${str} added to the end of the lunch menu.`);
-  return arr;
+function golfScore(num1, num2) {
+  if (
+    (num1 === 1 && num2 === 1) || 
+    (num1 === 3 && num2 === 1) ||
+    (num1 === 4 && num2 === 1) ||
+    (num1 === 5 && num2 === 1)
+  ) {
+    return names[0];
+  } else if (
+    (num1 === 4 && num2 === 2) || 
+    (num1 === 5 && num2 === 2) 
+  ) {
+    return names[1];
+  } else if (
+    (num1 === 3 && num2 === 2) ||
+    (num1 === 4 && num2 === 3) ||
+    (num1 === 5 && num2 === 4)
+  ) {
+    return names[2];
+  } else if (
+    (num1 === 3 && num2 === 3) ||
+    (num1 === 4 && num2 === 4) ||
+    (num1 === 5 && num2 === 5)
+  ) {
+    return names[3]
+  } else if (
+    (num1 === 3 && num2 === 4) ||
+    (num1 === 4 && num2 === 5) ||
+    (num1 === 5 && num2 === 6)
+  ) {
+    return names[4]
+  } else if (
+    (num1 === 3 && num2 === 5) ||
+    (num1 === 4 && num2 === 6) ||
+    (num1 === 5 && num2 === 7)
+  )  {
+    return names[5];
+  } else if (
+    (num1 === 3 && num2 === 7) ||
+    (num1 === 4 && num2 === 8) ||
+    (num1 === 5 && num2 === 9)
+  ) {
+    return names[6];
+  }
+  
 }
-
-function addLunchToStart(arr, str) {
-  arr.unshift(str);
-  console.log(`${str} added to the start of the lunch menu.`);
-  return arr;
-}
-
-function showLunchMenue(menu) {
-    if(menu.length === 0) {
-        console.log("The menu is empty.");
-    }
-    let showMenue = menu.push();
-    console.log(`Menue items: ${showMenue}`);
-}
-
-let test = showLunchMenue["Greens", "Corns", "Beans"];
-console.log(test);
