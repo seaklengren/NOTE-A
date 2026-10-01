@@ -1855,3 +1855,60 @@ console.log(array); // []
 ```
 Performance Consideration
 for a large array, splice() is not efficent. If possible try to use push(), pop(), shifit and unshfit(). Overall, splice() is a versatitle method.
+
+#### How can we check if an array contain a certian value?
+- include(startIndex:optional) is allowed us to check if the certian value is exist in an array. It the element is existed then it return true otherwise false.
+
+```js
+let studentName = ["John", "Navy"];
+studentName.includes("John"); //output: true
+studentName.includes("Amie"); // output: false
+studentName.includes("John", 1); // output: false
+// it is case-sensitive
+
+let mixedArray = [1, "2", 3, "4", 5];
+console.log(mixedArray.includes(2));  // false
+console.log(mixedArray.includes("2")); // true
+```
+#### What is a Shallow Copy of an Array, and What are Some Ways to Create these Copies?
+- a Shallow copy of an array
+
+- 3 way to create a shallow copy of an array
+  - concact()
+  - slice ()
+  - spread Operator [...]
+- A common sense, when we create a shallow copy of an Array. This is an original array and the new array. While the items in the array are the same. However, when we use the strict comparision. Its retun value is fase as it is different object.
+
+```js
+const arr1 = [1, 2, 3];
+const arr2 = [].concat(arr1);
+console.log(arr2); // [1, 2, 3]
+console.log(arr1 === arr2);  // false
+```
+```js
+const fruits = ["apple", "banana", "orange"];
+const fruitsCopy = [...fruis];
+```
+
+```js
+const arr1 = [1, 2, 3];
+const arr2 = arr1.slice();
+arr2.push(4);
+console.log(arr1, arr2);
+```
+
+#### JavaScript Array Review
+(Start)---->[Defintion]--->[AccessingElement]--->[ArrayProperty]--->[UpdateElementInTheArray]--->[TwoDimensionalArray]
+--->[ArrayDestruction&RestSyntax]--->[CommonArrayMethod]--->(End)
+
+Array Proptery: length
+Common Array Method: pop(), shift(), unshift(), push(), indexOf(), slice(), include()
+#### JavaScript Array Quiz
+- What does shift() return on an empty array ([])?
+It returns undefined. The array remains empty.
+
+- Which method returns a new array without changing the original?
+slice()
+
+- What does rest syntax (...) do?
+It collects the remaining items into an array (or remaining properties into an object). For example, (...args) collects extra function arguments into args.
