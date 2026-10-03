@@ -1912,3 +1912,101 @@ slice()
 
 - What does rest syntax (...) do?
 It collects the remaining items into an array (or remaining properties into an object). For example, (...args) collects extra function arguments into args.
+
+## Objects
+### Introduction to JavaScript Objects and their properties
+#### What is an Object in javaScript and how can we access propteries from an object?
+(Object)--->(propertyObject)---->(name,value)---->[AccessingObject Proptery(dot notation or braket notation)]
+
+```js
+
+// 1. Syntax
+const exampleObject {
+  propteryName: value,
+}
+
+// 2. Exapme of an object person
+cost person = {
+  name: "Alice",
+  age: 30,
+  city: "New York"
+};
+
+// 2. Accessing Object Propery
+// objectName.properyName
+
+// Method 1: Using dot notation
+person.name; // Alice
+person.age; // 30
+
+// Method 2: using[] notation.
+person["name"]; // Alice
+person["age"]; // 30
+
+let propertyName = "city";
+person[propertyName] // "New york"
+
+```
+- dotnotation is concise and easy to read when we know the proptery name. and that name is a javacript idenifier
+meaning that it does not start with number and contain specail case or character.
+
+-Bracket notation, on the other hand, allows you to access object properties using a string inside square brackets. Here's how you would use bracket notation:
+
+// How can you remove proptery from an object
+
+There are many ways to delete the object from the propterty. The common methods is deleted and rest operator.
+
+detete method
+```js
+const person = {
+  name : "Peter",
+  age : 40,
+  city : "Mel"
+}
+// Delete the city proptery from the object person
+delete person.city;
+console.log(person.city); // undefine
+```
+Rest Operator
+```js
+
+const person = {
+  name: "Bob",
+  age: 25,
+  job: "Designer",
+  city: "New York"
+};
+
+const {job, city, ...remainingProptery} = person;
+console.log(remainingProptery)// {name: "Bob", age: 25}
+
+// we destructuring to extract job and city from person object and put it into a new object called remainingProptery
+```
+
+#### How to check if an object has an propery
+
+3 common ways to check if the proptery exist in the object
+- hasOwnProperty()
+- Object.hasOwn()
+- in operater
+
+Using `hasOwnProperty`
+```js
+const user = {
+  name = "Peter",
+  age = "20",
+}
+
+// check if age and job proptery exist in the user object?
+user.hasOwnProperty("name"); // true
+user.hasOwnProtery("job"); // false
+```
+Using `hasOwn()`
+```js
+const user = {
+  name = "Peter",
+  age = "20",
+}
+console.log(Object.hasOwn(person, "name")); // true
+console.log(Object.hasOwn(person, "job"));  // false
+```
