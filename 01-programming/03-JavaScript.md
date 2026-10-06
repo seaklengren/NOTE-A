@@ -2010,3 +2010,56 @@ const user = {
 console.log(Object.hasOwn(person, "name")); // true
 console.log(Object.hasOwn(person, "job"));  // false
 ```
+#### How to you work with Accessing Property from Nested Objects and Array in Objects?
+
+
+```js
+const person = {
+  name = "Alice",
+  age: 30,
+  contact: {
+    email: "alice@example.com",
+    phone: {
+      home: "123-456-7890",
+      work: "098-765-4321"
+    }
+  }
+}
+
+// To access Alice work phone we need to chain it as below:
+console.log(person.contact.phone.work) // output: 098-765-4321
+
+// We also can use bracket notation, which is useful when proptery name included
+
+console.log(person['contact']['phone']['work']); // output: 098-765-4321
+```
+```js
+const person = {
+  name: "Alice",
+  age: 30,
+  addresses: [
+    { type: "home", street: "123 Main St", city: "Anytown" },
+    { type: "work", street: "456 Market St", city: "Workville" }
+  ]
+};
+
+// how to access alice work address city
+
+console.log(person.addresses[1].city); // output: Workville
+```
+
+#### What is the different between promitive and non-premetive data type
+
+#### What is the differerent between Function and Object Methods???
+Methods are associated with objects, while functions are standalone.
+
+```js
+let person = {
+    name: "Alice",
+    greet: function() { // great is the method of the object person
+        console.log("Hello, I'm " + this.name);
+    }
+};
+
+// how would you correctly call the greet method? 
+```
