@@ -2063,3 +2063,107 @@ let person = {
 
 // how would you correctly call the greet method? 
 ```
+
+#### What is the object Constructor and when should we use it?
+
+- A constructor is a special type of function and initialise object.
+- It is invoke with the `new` keyword and can initialise propery and method on the newly created obj
+- syntax: `new Object()`
+- The obeject() constructor can be used with or without the new keyword. When it called as a function without new, it behave differerntly and depend of the value that pass to it.
+```js
+const num = 42;
+const numObj = Object(num); //
+```
+```js
+const num = 42;
+const numObject = Object(num);
+console.log(numObject); // output: [Number: 42]
+console.log(typeof numObject); // object
+// when we use Object, it turns the input into the object
+
+const newObject = new Object(undefined);
+console.log(newObject); // output: {}, this called empty object.
+
+
+function toObject(value) {
+  if (value === null || value === undefined) {
+    return {};
+  }
+
+  if (typeof value === "object") {
+    return value;
+  }
+
+  return Object(value);
+}
+
+console.log(toObject(null));
+
+console.log(toObject(true));
+
+console.log(toObject([1, 2, 3]));
+```
+
+#### Building a Wildlife Tracker
+
+```js
+const tiger = {
+  species: "Tiger",
+  age: 5,
+  isEndangered: true
+};
+
+const elephant = {
+  species: "Elephant",
+  age: 10,
+  isEndangered: true
+};
+
+const getSpecies = (animal) => {
+  return animal.species;
+};
+
+console.log(getSpecies(tiger));
+
+const getAge = (animal) => {
+  animal.age;
+};
+
+console.log(getAge(tiger));
+
+const addHabitat = (animal, habitat) => {
+  animal.habitat = habitat;
+  return animal; 
+};
+
+console.log(addHabitat(tiger, "Rainforest"));
+
+const updateAge = (animal, newAge) => {
+  animal.age = newAge;
+  return animal;
+};
+
+console.log(updateAge(elephant, 12));
+
+const removeEndangeredStatus = (animal) => {
+  delete animal.isEndangered;
+  return animal;
+};
+
+console.log(removeEndangeredStatus(tiger));
+
+const hasHabitat = (animal) => {
+  return animal.hasOwnProperty("habitat");
+};
+
+console.log(hasHabitat(tiger));
+console.log(hasHabitat(elephant));
+
+const getProperty = (animal, propertyName) => {
+  return animal[propertyName];
+};
+
+console.log(getProperty(tiger, "species"));
+console.log(getProperty(elephant, "age"));
+
+```
