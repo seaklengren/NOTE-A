@@ -2168,3 +2168,291 @@ console.log(getProperty(elephant, "age"));
 
 ```
 #### Build a Cargo Manifest Validator
+```js
+function normalizeUnits(manifest) {
+  const normalized = { ...manifest };
+
+  if (normalized.unit === "lb") {
+    normalized.weight *= 0.45;
+  }
+
+  normalized.unit = "kg";
+  return normalized;
+}
+
+function validateManifest(manifest) {
+  const errors = {};
+
+  const requiredProperties = [
+    "containerId",
+    "destination",
+    "weight",
+    "unit",
+    "hazmat"
+  ];
+
+  for (const property of requiredProperties) {
+    if (!Object.hasOwn(manifest, property)) {
+      errors[property] = "Missing";
+    }
+  }
+
+  if (Object.hasOwn(manifest, "containerId") &&
+      (!Number.isInteger(manifest.containerId) || manifest.containerId <= 0)) {
+    errors.containerId = "Invalid";
+  }
+
+  if (Object.hasOwn(manifest, "destination") &&
+      (typeof manifest.destination !== "string" || manifest.destination.trim() === "")) {
+    errors.destination = "Invalid";
+  }
+
+  if (Object.hasOwn(manifest, "weight") &&
+      (typeof manifest.weight !== "number" || Number.isNaN(manifest.weight) || manifest.weight <= 0)) {
+    errors.weight = "Invalid";
+  }
+
+  if (Object.hasOwn(manifest, "unit") &&
+      manifest.unit !== "kg" && manifest.unit !== "lb") {
+    errors.unit = "Invalid";
+  }
+
+  if (Object.hasOwn(manifest, "hazmat") &&
+      typeof manifest.hazmat !== "boolean") {
+    errors.hazmat = "Invalid";
+  }
+
+  return errors;
+}
+
+function processManifest(manifest) {
+  const errors = validateManifest(manifest);
+
+  if (Object.keys(errors).length === 0) {
+    console.log(`Validation success: ${manifest.containerId}`);
+
+    const normalized = normalizeUnits(manifest);
+    console.log(`Total weight: ${normalized.weight} kg`);
+  } else {
+    console.log(`Validation error: ${manifest.containerId}`);
+    console.log(errors);
+  }
+}
+
+```
+### Working with JSON
+#### What is JSON? and How Do You Access Values Using Braket and Dot Notation?
+
+Example of JSON object:
+{
+  name: "Alice"
+  "age": 30,
+  "isStudent": false,
+  "list of course": ["Math", "Physic", "Computer Science"]
+}
+
+Accessing Data from JSON using dot notation
+`import data from "./example.json" with {type: "json"};
+console.log(data.age);
+
+Acessing data from JSON using braket notation
+`import data from "./example.json" with {type: "json"};
+console.log(data["list of course"]);
+
+#### How Do JSON.parse() and JSON.stringify() work?
+- There are two methods to handle JSON data in JavaScript:
+  - `JSON.parse()`
+  - `JSON.stringify`
+- These two methods are commonly use to convert between JSON strings and JavaScript Object
+
+Example of using `JSON.stringy()`
+```js
+// JSON.stringify() is used to convert a JavaScript object into a JSON string
+const = user {
+  name: "John",
+  age: 30,
+  isAdmin: true
+};
+
+const jsonString = JSON.stringify(user);
+console.log(jsonString);
+
+// "{"name":"John","age":30,"isAdmin":true}"
+
+```
+JSON.stringy() is also accetpt optional parameter called a replacer that can be function or array
+```js
+onst developerObj = {
+  firstName: "Jessica",
+  isAwesome: true,
+  isMusician: true,
+  country: "USA",
+};
+
+// result: {"firstName":"Jessica","country":"USA"}
+console.log(JSON.stringify(developerObj, ["firstName", "country"]));
+
+"{"firstName":"Jessica","country":"USA"}"
+```
+
+```js
+const developerObj = {
+  firstName: "Jessica",
+  isAwesome: true,
+  isMusician: true,
+  country: "USA",
+};
+
+console.log(JSON.stringify(developerObj, null, 2));
+
+/* result
+{
+  "firstName": "Jessica",
+  "isAwesome": true,
+  "isMusician": true,
+  "country": "USA"
+}
+*/
+```
+
+JSON.parse(): convert JSON string to a javaScript object.
+```js
+const jsonString = '{"name":"John","age":30,"isAdmin":true}';
+const userObject = JSON.parse(jsonString);
+console.log(userObject);
+
+// Result:
+// { name: 'John', age: 30, isAdmin: true }
+```
+### Working with Optional Chaining and Object Destructuring
+
+#### What is the optional Chaing operator and How does it work?
+
+The optional chaining operator (?.) is a useful tool in JavaScript that lets you safely access object properties or call methods without worrying whether they exist. It's like a safety net for working with objects that might have missing parts.
+
+```js
+const person = {
+  name: "Alice",
+  age: 30
+};
+
+console.log(person.name); // "Alice"
+console.log(person.job); // undefined
+```
+```js
+const person = {
+  name: "Alice",
+  age: 30
+};
+
+console.log(person.address.street); // This will throw an error!
+```
+```js
+onst user = {
+  name: "John",
+  profile: {
+    email: "john@example.com",
+    address: {
+      street: "123 Main St",
+      city: "Somewhere"
+    }
+  }
+};
+
+console.log(user?.profile?.address?.street); // "123 Main St"
+console.log(user?.profile?.phone?.number);   // undefined
+```
+What does the optional chaining operator (?.) do in JavaScript?
+- It safely accesses nested properties and returns undefined instead of throwing an error if a value is missing.
+
+#### What is Object Destructing and How does it work?
+
+Object Destructing allow you to extract values from object and assin them to variable.
+```js
+const person = { name: "Alice", age: 30, city: "New York" };
+
+const { name, age } = person;
+
+console.log(name); // Alice
+console.log(age);  // 30
+// ===================
+let person = { name: "Alice", age: 30, city: "New York" };
+let { name, age, country = "Unknown" } = person;
+
+console.log(country); // Unknown
+
+// ======================
+const recipe = {
+  name: "Chocolate Cake",
+  ingredients: {
+    flour: "2 cups",
+    sugar: "1 cup"
+  }
+};
+
+// Extract `flour` from `ingredients`
+const { ingredients: { flour } } = recipe;
+
+console.log(flour); // "2 cups"
+```
+#### Buid A Receipt Trackder
+```js
+const recipes = [];
+
+const recipe1 = {
+  name: "Spaghetti Carbonara",
+  ingredients: ["spaghetti", "Parmesan cheese", "pancetta", "black pepper"],
+  cookingTime: 22,
+  totalIngredients: null,
+  difficultyLevel: ""
+};
+
+const recipe2 = {
+  name: "Chicken Curry",
+  ingredients: ["chicken breast", "coconut milk", "curry powder", "onion", "garlic"],
+  cookingTime: 42,
+  totalIngredients: null,
+  difficultyLevel: ""
+};
+
+const recipe3 = {
+  name: "Vegetable Stir Fry",
+  ingredients: ["broccoli", "carrot", "bell pepper"],
+  cookingTime: 15,
+  totalIngredients: null,
+  difficultyLevel: ""
+};
+
+recipes.push(recipe1, recipe2, recipe3);
+
+function getTotalIngredients(ingredients) {
+  return ingredients.length;
+}
+
+function getDifficultyLevel(cookingTime) {
+  if (cookingTime <= 30) {
+    return "easy";
+  } else if (cookingTime <= 60) {
+    return "medium";
+  } else {
+    return "hard";
+  }
+}
+
+const recipe1TotalIngredients = getTotalIngredients(recipe1.ingredients);
+console.log(recipe1TotalIngredients);
+
+const recipe1DifficultyLevel = getDifficultyLevel(recipe1.cookingTime);
+console.log(recipe1DifficultyLevel);
+
+recipe1.totalIngredients = getTotalIngredients(recipe1.ingredients);
+recipe1.difficultyLevel = getDifficultyLevel(recipe1.cookingTime);
+
+recipe2.totalIngredients = getTotalIngredients(recipe2.ingredients);
+recipe2.difficultyLevel = getDifficultyLevel(recipe2.cookingTime);
+
+recipe3.totalIngredients = getTotalIngredients(recipe3.ingredients);
+recipe3.difficultyLevel = getDifficultyLevel(recipe3.cookingTime);
+
+console.log(recipes);
+```
