@@ -2545,3 +2545,121 @@ const recordCollection = {
 };
 
 ```
+```js
+// Review
+// ternary operator = a shortcut to if{} and else{} statements
+//                                  helps to assign a variable based on a condition
+//                                  condition ? codeIfTrue : codeIfFalse;
+
+let time = 9;
+let greeting = time < 12 ? "Good morning!" : "Good afternoon!";
+console.log(greeting);
+
+let isStudent = false;
+let message = isStudent ? "You are a student" : "You are NOT a student";
+console.log(message);
+
+let purchaseAmount = 99;
+let discount = purchaseAmount >= 100 ? 10 : 0;
+console.log(`Your total is $${purchaseAmount - purchaseAmount * (discount/100)}`);
+```
+#### Build an Artifact Provenance Auditor
+
+```js
+const collection = {
+  101: {
+    title: "Golden Mask",
+    category: "Ceremonial",
+    curator: {
+      id: 201,
+      name: "Earl Sinclair",
+    },
+    locations: [
+      { gallery: "Hall A", year: 2020 },
+      { gallery: "Hall C", year: 2024 },
+    ],
+    tags: ["gold", "egypt"],
+    onDisplay: true,
+  },
+  102: {
+    title: "Bronze Tablet",
+    category: "Inscription",
+    curator: {
+      id: 202,
+      name: "Robert Sinclair",
+    },
+    locations: [{ gallery: "Archive Wing", year: 2019 }],
+    tags: ["bronze", "writing"],
+    onDisplay: false,
+  },
+};
+
+console.log(collection[101].title);
+console.log(collection[101].curator.name);
+
+function getArtifactTitle(id) {
+  const artifact = collection[id];
+  return artifact ? artifact.title : "Artifact not found";
+}
+
+console.log(getArtifactTitle(102));
+
+function addTag(id, tag) {
+  const artifact = collection[id];
+  if (artifact && !artifact.tags.includes(tag)) {
+    artifact.tags.push(tag);
+  }
+}
+
+addTag(101, "royal");
+console.log(collection[101].tags);
+
+function moveArtifact(id, gallery, year) {
+  const artifact = collection[id];
+  if (artifact) {
+    artifact.locations.push({ gallery, year });
+  }
+}
+
+moveArtifact(102, "Hall B", 2026);
+console.log(collection[102].locations);
+
+function toggleDisplayStatus(id) {
+  const artifact = collection[id];
+  if (artifact) {
+    artifact.onDisplay = !artifact.onDisplay;
+  }
+}
+
+console.log(collection[102].onDisplay);
+toggleDisplayStatus(102);
+console.log(collection[102].onDisplay);
+
+function updateCurator(id, name) {
+  const artifact = collection[id];
+  if (artifact) {
+    artifact.curator.name = name;
+  }
+}
+
+updateCurator(101, "Fran Sinclair");
+console.log(collection[101].curator.name);
+
+function buildSummary(id) {
+  const artifact = collection[id];
+  if (!artifact) {
+    return "Artifact not found";
+  }
+  const currentLocation = artifact.locations[artifact.locations.length - 1];
+  return `${artifact.title}
+Category: ${artifact.category}
+Curator: ${artifact.curator.name}
+Current Gallery: ${currentLocation.gallery}
+On Display: ${artifact.onDisplay}`;
+}
+
+console.log(buildSummary(101));
+```
+Reflection on Artifact Provenance Auditor: 
+When I work on this project, there are many challenges that I came accross. Firtly, I do not know the objective of the program, and I also do not familar with the keyword such as Artifact, Provenance Auditor, Curator or Inscrition. As a result, I was not able to understand deeply how to translate the requirements to the code. Additionally, at the start of the program, I think it was callanges due to object that I need create was complex due to object inside object and inside of ject there object, arrary,...). After I completed object "collection". I start wrting the function. The first function is getArtifactTitle. The difficulty about this fuction is I do not know where I need to create variable const artifact = collection[id]. Collection is an object name. Inside the object, there is an id and each id represent artifact so this variable is assist me to access the element inside the object. The next confusion is when I wrote the condition (if artifact) {statment}. I do not understand why in the code (if artifact) means artifact exist. For me I cannot see any checking with the condition so that I am still unsure about this section, and the next confustion about this functon is "return artifact ? artifact.title : ", this call ternatory operator, it is a compact way to write if stamtmnent where it can store the output to the variable.
+

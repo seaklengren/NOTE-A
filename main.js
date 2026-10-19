@@ -1,47 +1,17 @@
-// Build a Quize Game
-
-let questions = [
-  {
-    category: "Python",
-    question: "What is a list in Python?",
-    choices: ["A collection of data", "A sequence of tex", "A key values pair"],
-    answer: "A collection of data"
-  },
-
-  {
-    category: "Data Anayst",
-    question: "What is data modelling?",
-    choices: ["Define table relationship", "A unique key vlaue", "Primary Key"],
-    answer: "Define table relationship"
-  },
-
-    {
-    category: "PowerBI",
-    question: "What is PowerBI?",
-    choices: ["Database", "Business Intelligence", "Add on Excel"],
-    answer: "Business Intelligence"
-  },
-
-  {
-    category: "Python",
-    question: "What is a variable?",
-    choices: ["A repetable block of code", "A box that store a value", "A number"],
-    answer: "A repetable block of code"
-  },
-
-    {
-    category: "Excel",
-    question: "Explian SUMIFS()?",
-    choices: ["sum with multiple condition", "A sum with only one condition", "A sum without condition"],
-    answer: "sum with multiple condition"
-  },
-
-];
-
-function getRandomQuestion(questions) {
-  randomIndex = Math.floor(Math.random() * questions.length);
-  return questions[randomIndex];
+const collection = {
+  101: {
+    title: "Golden Mask",
+    category: "Ceremonial",
+    curator: {
+      id: 201,
+      name: "Earl Sinclair",
+    },
+    locations: [
+      { gallery: "Hall A", year: 2020 },
+      { gallery: "Hall C", year: 2024 }
+    ],
+    tags: ["gold", "egypt"],
+    onDisplay: true
+  }
 };
-
-// console.log(getRandomQuestion(questions));
-console.log(questions[1]);
+console.log(collection);
