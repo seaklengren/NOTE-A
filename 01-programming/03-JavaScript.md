@@ -2663,3 +2663,194 @@ console.log(buildSummary(101));
 Reflection on Artifact Provenance Auditor: 
 When I work on this project, there are many challenges that I came accross. Firtly, I do not know the objective of the program, and I also do not familar with the keyword such as Artifact, Provenance Auditor, Curator or Inscrition. As a result, I was not able to understand deeply how to translate the requirements to the code. Additionally, at the start of the program, I think it was callanges due to object that I need create was complex due to object inside object and inside of ject there object, arrary,...). After I completed object "collection". I start wrting the function. The first function is getArtifactTitle. The difficulty about this fuction is I do not know where I need to create variable const artifact = collection[id]. Collection is an object name. Inside the object, there is an id and each id represent artifact so this variable is assist me to access the element inside the object. The next confusion is when I wrote the condition (if artifact) {statment}. I do not understand why in the code (if artifact) means artifact exist. For me I cannot see any checking with the condition so that I am still unsure about this section, and the next confustion about this functon is "return artifact ? artifact.title : ", this call ternatory operator, it is a compact way to write if stamtmnent where it can store the output to the variable.
 
+#### JavaScript Object Review
+- A JavaScrpit object is a data struture that made up of property. A propery consist of key and a value.
+- To access the property, we use dot notation or braket notation
+
+```js
+const person = {
+  name: "Alice",
+  age: 30,
+  city: "New York"
+}
+console.log(person.name);
+console.log(person.age);
+```
+How to add a property to an existing object using braket notation or dot notation.
+
+```js
+const person = {
+  name: "Alice",
+  age: 30
+};
+person.job = "coder";
+person["hobby"] = "Writing Program";
+```
+How to remove a proptery from an object?
+```js
+const person = {
+  name: "Alice",
+  age: 30,
+  job: "Engineer"
+};
+
+delete person.job;
+```
+How to check if an object has a property
+```js
+const person = {
+  name = "Alice",
+  age: 30;
+};
+console.log(person.hasOwnProperty("name")); // true
+console.log(person.hasOwnProperty("job")); // false
+```
+Another way to check if a property is exist in the object using `Object.hasOwn` (modern way)
+```js
+const person = {
+  name = "Alice",
+  age = 30
+};
+
+person.hasOwn(person, "name"); // true
+person.hasOwn(person, "job"); // false
+```
+Regardless of the property value is the property is existed inside the object it will return true otherwise false, it is safer that hasOwnPropery when a value can be false, 0 or null;
+
+Another example of using Object.hasOwn()
+
+```js
+const settings= {
+  darkMode: false,
+  fontSize: 0;
+  language: null
+}
+
+// Object.hasOwn() correctly see these property exist
+console.log(Object.hasOwn(settings, "darkmode")); // true (although value is false)
+console.log(Oject.hasOwn(settings, "fontSize")); // true (although value is 0)
+console.log(Object.hasOwn(settings, "them")); // false (propety them is not exit.)
+
+// Using if() directly is unsafe for falsy value!
+if (settings.darkmode) {
+  console.log("Dark mode on"); // Does NOT print - misleading!
+}
+
+// Object.hasOwn() is the safe way
+if (Object.hasOwn(settings, "darkMode")) {
+  console.log("darkMode exists, value is:", settings.darkMode); // darkMode is existed and the value is false.\
+}
+```
+
+`in` operator: this property will return true if the property is exist in the object
+
+```js
+const person = {
+  name: "Bob",
+  age: 25
+};
+
+console.log("name" in person);  // true
+```
+How to access property from the nested object?
+- To access property from the nested object, we can use either dot notation or braket notation.
+```js
+const person = {
+  name: "Alice",
+  age: 30,
+  contact: {
+    email: "alice@example.com",
+    phone: {
+      home: "123-456-7890",
+      work: "098-765-4321"
+    }
+  }
+};
+
+console.log(person.contact.phone.work); // "098-765-4321"
+
+```
+What is the different between primitive and non primitive Data Type?
+- Primitive Data Types: These data types include numbers, strings, booleans, null, undefined and symbols. These called primitive because they represent single value and are not an object. Which mean one they created, their value cannot be changed.
+
+- Non premitive Data Type: In JavaScript, these are objects, which include regular objects, arrays, and functions. Unlike primitives, non-primitive types can hold multiple values as properties or elements.
+
+What is object method?
+are a function that accociate with object. they define as a property of an object and can access and maniplulate data. The `this` keyword inside the method refers to the object itself, enabling access to its properties.
+```js
+const person = {
+  name: "Bob",
+  age:P 30,
+  sayHello: function () {
+    return "Hello, my name is " + this.name;
+  }
+}
+
+console.log(person.sayHello()); // "Hello, my name is Bob"
+```
+What is Object Constructor?
+In JavaScript, a constructor is a special type of function used to create and initialise objects. It is invoked with the `new` keyword and can initialize properties and methods on the newly created object. The Object() create a new emty object.
+
+syntax: `new Object()`
+
+Working with the Optional Chaining Operator(?.)
+- This operator let you safely access object properties or call methods without worrying wether they exist.
+
+```js
+const user = {
+  name: "Alice",
+  profile: {
+    email: example@mail.com,
+    address: {
+      street: "AAA",
+      city: "BBB"
+    }
+  }
+}
+
+console.log(user.profile?.address?.street); // 
+console.log(user.profile?.phone?.number); // undefined
+```
+What is object Destructuring?
+Object Destructuring allows you to extract values from objects and assign them to variable in a more concise and readable way.
+
+```js
+const person = {name: "Alce", age: 30, city: "New York"};
+
+const {name, age} = person;
+
+console.log(name); // Alice
+console.log(age); // 30
+```
+How to work with JSON?
+JSON stand for javaScrip Object Notation. It is a lightweight, text-base data format that is commonly used to exchnage data between a server and a web application. 
+
+```js
+{
+  "name": "Alice",
+  "age": 30,
+  "isStudent": false,
+  "list of courses": ["Mathematics", "Physics", "Computer Science"]
+}
+```
+JSON.stringify(): This method is used to convert a JavaScript object into a JSON string. This is useful when you want to store or transmit data in a format that can be easily shared or transferred between systems.
+
+```js
+const user = {
+  name: "John",
+  age: 30,
+  isAdmin: true
+};
+
+const jsonString = JSON.stringify(user);
+console.log(jsonString); // '{"name":"John","age":30,"isAdmin":true}'
+```
+JSON.parse(): This method converts a JSON string back into a JavaScript object. This is useful when you retrieve JSON data from a web server or localStorage and you need to manipulate the data in your application.
+
+```js
+const jsonString = '{"name":"John","age":30,"isAdmin":true}';
+const userObject = JSON.parse(jsonString);
+
+// result: { name: 'John', age: 30, isAdmin: true }
+console.log(userObject);
+```
