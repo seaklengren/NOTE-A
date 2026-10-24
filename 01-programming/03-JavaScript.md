@@ -2061,6 +2061,8 @@ let person = {
     }
 };
 
+// how to define dault value const { name = "Guest" } = user;
+
 // how would you correctly call the greet method? 
 ```
 
@@ -2853,4 +2855,232 @@ const userObject = JSON.parse(jsonString);
 
 // result: { name: 'John', age: 30, isAdmin: true }
 console.log(userObject);
+```
+#### JavaScript Object Quiz
+???
+- defult value of object..
+- 
+---
+### Loop
+#### How do loop and interation work in JavaSript?
+```js
+for (let i = 2; i <= 6; i += 2) {
+  console.log(i);
+}
+```
+#### How Does the For... of loop work, and when should you use it?
+
+```js
+for (variable of iterable) {
+  // code block to be executed
+}
+```
+iterable can be string, array...
+
+```js
+const numbers = [1, 2, 3, 4, 5];
+
+for (const num of numbers) {
+  console.log(num);
+}
+```
+
+```js
+const str = 'freeCodeCamp';
+
+for (let char of str) {
+  console.log(char);
+}
+
+```
+
+```js
+const numbers = [1, 2, 3, 4, 5];
+
+for (const num of numbers) {
+  console.log(num);
+  num = num + 1; // This will cause an error
+}
+```
+```js
+const people = [
+  { name: 'John', age: 30 },
+  { name: 'Jane', age: 25 },
+  { name: 'Jim', age: 40 }
+];
+
+for (const person of people) {
+  console.log(`${person.name} is ${person.age} years old`);
+}
+```
+#### What is the For...in Loop, and When Should You use it?
+What is a `for...in` Loop?
+```js
+for (variable in object) {
+  // code block to be executed
+}
+```
+Looping Over an Object's Properties
+```js
+const fruit = {
+  name: 'apple',
+  color: 'red',
+  price: 0.99
+};
+
+for (const prop in fruit) {
+  console.log(fruit[prop]);
+}
+```
+Looping Over a Nested Object
+```js
+const person = {
+  name: 'John',
+  age: 30,
+  address: {
+    street: '123 Main St',
+    city: 'Anytown',
+    state: 'CA'
+  }
+};
+
+for (const prop in person) {
+  console.log(person[prop]);
+}
+```
+Nesting for...in Loops
+
+```js
+const person = {
+  name: 'John',
+  age: 30,
+  address: {
+    street: '123 Main St',
+    city: 'Anytown',
+    state: 'CA'
+  }
+};
+
+function isObject(obj) {
+  return typeof obj === 'object' && !Array.isArray(obj) && obj !== null;
+}
+
+for (const prop in person) {
+  if (isObject(person[prop])) {
+    for (const nestedProp in person[prop]) {
+      console.log(person[prop][nestedProp]);
+    }
+  } else {
+    console.log(person[prop]);
+  }
+}
+```
+When to Use a for...in Loop
+A for...in loop is useful when you need to loop over the properties of an object.
+
+It is not recommended to use a for...in loop to loop over the elements of an array. Instead, use a for...of loop or other array methods like forEach, map, filter, and reduce, which you will learn about in future lessons.
+
+Why is the isObject function necessary in the nested loop example?
+To ensure that the value is neither an array nor null
+
+#### What Is a While Loop, and How Does It Differ from the Do...while Loop?
+
+- Prevoius lesson I learnt: for loops, for...in loops and for...of
+- Today I will learn while loop and the do...while loop.
+```js
+while (condition) {
+  // code block to be executed
+}
+```
+```js
+let counter = 0;
+while(counter < 5) {
+  console.log(counter);
+  counter++;
+}
+```
+
+```js
+do {
+  // code block to be executed
+} while (condition);
+```
+
+#### What are the break and continue statments used for in loops?
+```js
+for (let i = 0; i < 10; i++) {
+  if (i === 5) {
+    break;
+  }
+  console.log(i);
+}
+```
+```js
+for (let i = 0; i < 10; i++) {
+  if (i === 5) {
+    continue;
+  }
+  console.log(i);
+}
+```
+```js
+function printCharacters(str) {
+  for (const char of str) {
+    console.log(char);
+  }
+}
+printCharacters("hello");
+
+function getMatchedWordCount(sentence, match) {
+  let count = 0;
+  
+  for (const word of sentence) {
+    if (word === match) {
+      count++;
+    }
+    console.log(`Checking "${word}" against "${match}" | Running count: ${count}`);
+  }
+  
+  return count;
+}
+
+console.log(
+  getMatchedWordCount(
+    ["I", "really", "really", "really", "like", "to", "code"],
+    "really"
+  )
+);
+
+console.log(getMatchedWordCount(["Do", "not", "fear", "the", "dandy", "lion"],"dandy"));
+```
+
+#### Build a factorial Calculator
+```js
+let num = 5;
+
+function factorialCalculator(num) {
+  let result = 1;
+  for (let i = 1; i < num + 1; i++) {
+    result = result * i
+  }
+  return result;
+}
+
+let factorial = factorialCalculator(num);
+let resultMsg = `Factorial of ${num} is ${factorial}`;
+console.log(resultMsg);
+```
+
+#### Build a String Repeating Function
+```py
+def repeatStringNumTimes(str, num):
+    if num <= 0:
+        return ""  
+    result = ""
+    for i in range(1, num+1):
+        result = result + str
+    return result;
+
+test = repeatStringNumTimes("*", 3)
+print(test)
 ```
