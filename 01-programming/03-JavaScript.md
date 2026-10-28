@@ -3084,3 +3084,181 @@ def repeatStringNumTimes(str, num):
 test = repeatStringNumTimes("*", 3)
 print(test)
 ```
+#### Build a sentence Analyser
+```js
+function getVowelCount(sentence) {
+  const vowels = "aeiou";
+  let count = 0;
+
+  for (const char of sentence.toLowerCase()) {
+    if (vowels.includes(char)) {
+      count++;
+    }
+  }
+  return count;
+}
+
+const vowelCount = getVowelCount("Apples are tasty fruits");
+console.log(`Vowel Count: ${vowelCount}`);
+
+function getConsonantCount(sentence) {
+  const consonants = "bcdfghjklmnpqrstvwxyz";
+  let count = 0;
+
+  for (const char of sentence.toLowerCase()) {
+    if (consonants.includes(char)) {
+      count++;
+    }
+  }
+  return count;
+}
+
+const consonantCount = getConsonantCount("Coding is fun");
+console.log(`Consonant Count: ${consonantCount}`);
+
+function getPunctuationCount(sentence) {
+  const punctuations = ".,!?;:-()[]{}\"'–";
+  let count = 0;
+
+  for (const char of sentence) {
+    if (punctuations.includes(char)) {
+      count++;
+    }
+  }
+  return count;
+}
+
+const punctuationCount = getPunctuationCount("WHAT?!?!?!?!?");
+console.log(`Punctuation Count: ${punctuationCount}`);
+
+function getWordCount(sentence) {
+  if (sentence.trim() === "") {
+    return 0;
+  }
+  
+  const words = sentence.trim().split(" ");
+  let count = 0;
+
+  for (const word of words) {
+    if (word !== "") {
+      count++;
+    }
+  }
+
+  return count;
+}
+
+```
+#### Find the longest word in the sentence
+```js
+function findLongestWordLength(sentence){
+  if (sentence.trim() === ""){
+    return 0;
+  }
+
+  let count = []
+  let words = sentence.trim().split(" ");
+  for ( const word of words) {
+    count.push(word.length);
+  }
+  return Math.max(...count);
+}
+```
+#### Impletment the Mutation Algorithm
+
+```js
+function mutation(arr) {
+  let firstElement = arr[0].toLowerCase();
+  let secondElement = arr[1].toLowerCase();
+
+  for (const char of secondElement) {
+    if (!firstElement.includes(char)) {
+      return false;
+    }
+  }
+  return true;
+}
+```
+This program was tricky because we need the check the fial case first then return the true if no fialture found. Otherwise, we will not pass the test case. because at the moment that the fist element, and sencond element match that return true.
+
+#### Missing Letter Detector
+
+```js
+function fearNotLetter(str) {
+  for (let i = 1; i < str.length - 1; i++) {
+    if (str.charCodeAt(i + 1) - str.charCodeAt(i) > 1) {
+      return String.fromCharCode(str.charCodeAt(i) + 1);
+    }
+  }
+  return undefined;
+}
+```
+
+**Note**: How to work with arrary object
+```js
+let arrayObj = [
+  {
+    name: "A",
+    phone: [1, 2,3]
+  }
+];
+
+// Method1
+for (let i = 0; i < arrayObj.length; i++) {
+  if (arrayObj[i].name == "A") {
+    console.log("Ho");
+  }
+}
+
+// Method2
+
+for (const i of arrayObj) {
+  if (arrayObj.name = "A") {
+    console.log("Ho");
+  }
+}
+```
+
+
+#### Build a profile Lookup (???)
+```js
+let contacts = [
+  {
+    firstName: "Akira",
+    lastName: "Laine",
+    number: "0543236543",
+    likes: ["Pizza", "Coding", "Brownie Points"],
+  },
+  {
+    firstName: "Harry",
+    lastName: "Potter",
+    number: "0994372684",
+    likes: ["Hogwarts", "Magic", "Hagrid"],
+  },
+  {
+    firstName: "Sherlock",
+    lastName: "Holmes",
+    number: "0487345643",
+    likes: ["Intriguing Cases", "Violin"],
+  },
+  {
+    firstName: "Kristian",
+    lastName: "Vos",
+    number: "unknown",
+    likes: ["JavaScript", "Gaming", "Foxes"],
+  },
+];
+
+function lookUpProfile(name, property) {
+  for (let user of contacts) {
+    if (user.firstName === name) {
+      if (user.hasOwnProperty(property)) {
+        return user[property];
+      } else {
+        return "No such property";
+      }
+    }
+  }
+  return "No such contact";
+}
+```
