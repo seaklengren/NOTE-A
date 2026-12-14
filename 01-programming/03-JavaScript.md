@@ -3262,3 +3262,73 @@ function lookUpProfile(name, property) {
   return "No such contact";
 }
 ```
+
+#### Impletment the Data Sanitizer Sweep Process
+
+1. sanitizeLog
+  entry: a string representing a log entry
+  disallowedCharacters: an array of single-character strings representing the characters to replace
+  return: modified entry
+  Note: The objective of this function is to replace a disallow character within a string with #.
+
+2. cleanLogs:
+  logs: an array of string representing log entry
+  disallowedCharacters:
+  loop: iterate over log
+    if logs contain ($) stop and return `Sanitizing stopped. Failure Reason: Fatal character occurred`.
+    if log start with `/`, this should not be sanitize. I would keep a count of an entry
+
+```js
+function sanitizeLog(entry, disallowedCharacters) {
+    let result = "";
+    for (let i = 0; i < entry.length; i++) {
+        if (disallowedCharacters.includes(entry[i])) {
+        result = result +  "#";
+    } else {
+        result = result + entry[i];
+    }
+    
+    }
+    return result;  
+}
+
+function cleanLogs(logs,disallowedCharacters) {
+  let sanitizedCount = 0;
+  let infoCount = 0;
+  for (let i = 0; i < logs.length; i ++) {
+    if (logs[i].includes("$")) {
+      return "Sanitizing stopped. Failure Reason: Fatal character occurred.";
+    } else if (logs[i].startsWith("/")) {
+      infoCount++;
+    } else {
+      sanitizedCount++;
+      sanitizeLog(logs[i], disallowedCharacters);
+    }
+  }
+  return `Total Entry Count: ${logs.length}. Sanitized Entry Count: ${sanitizedCount}. Informational Entry Count: ${infoCount}. Finished sanitizing logs.`;;
+}
+```
+
+
+
+
+
+
+#################################
+## JavaScript Fundamentals Review
+### Working with Types and Objects
+#### What is String Object, and How does it Differ from String Primitive?
+
+```js
+// String Primitive
+const greeting = "Hello World!";
+
+// String Object
+const greetingObject = new String("Hello, World!");
+console.log(typeof greetingObject); // "object" Note: string object use string constructor object
+```
+
+What is the different between a string primitive ans a string object in JavaScript?
+  -> String primitive are lighter and more efficient, while string objects provide additional properties and methods.
+
+#### What is the toString Method, and How Does It Work?
