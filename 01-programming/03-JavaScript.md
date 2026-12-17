@@ -3419,8 +3419,27 @@ function printCrewSummary(crew) {
 printCrewSummary(updatedSquad);
 
 ```
+#### Implement the Chunky Monkey Algorithm
+```js
+function chunkArrayInGroups(arr, num) {
+  let arrNum =[];
+  for (let i = 0; i < arr.length; i += num) {
+    arrNum.push(arr.slice(i, [i + num]));
+  }
+  return arrNum;
+}
+```
+
+#### Build a Device Loan Ledger
+// My role as the software dev deloping ledger program application with manage IT hardwre 
+
+// function  checkoutDevice(ledger, assetTag, borrower)
 
 
+// function checkinDevice(ledger, assetTag)
+
+
+// function listOverdueDevices(ledger, today) 
 
 #################################
 ## JavaScript Fundamentals Review
